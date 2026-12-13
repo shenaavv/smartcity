@@ -72,14 +72,14 @@ export const HomeScreen = ({picked = null, press = 0, ripple = 0}) => (
     <div style={{padding: '0 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
       <div>
         <div style={{fontSize: 10.5, color: C.sub, fontWeight: 600}}>Selamat pagi,</div>
-        <div style={{fontSize: 20, fontWeight: 800, letterSpacing: '-0.02em', color: C.ink}}>Raya</div>
+        <div style={{fontSize: 20, fontWeight: 800, letterSpacing: '-0.02em', color: C.ink}}>Nadia</div>
       </div>
       <div style={{display: 'flex', alignItems: 'center', gap: 8}}>
         <div style={{position: 'relative', width: 30, height: 30, borderRadius: 999, background: C.white, border: `1px solid ${C.line}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
           <Icon name="Bell" size={15} color={C.muted} />
           <span style={{position: 'absolute', top: 6, right: 7, width: 6, height: 6, borderRadius: 999, background: C.red, border: `1.5px solid ${C.white}`}} />
         </div>
-        <div style={{width: 30, height: 30, borderRadius: 999, background: C.greenSoft, color: C.greenDeep, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 800}}>R</div>
+        <div style={{width: 30, height: 30, borderRadius: 999, background: C.greenSoft, color: C.greenDeep, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 800}}>N</div>
       </div>
     </div>
 

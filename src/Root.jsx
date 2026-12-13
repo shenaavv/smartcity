@@ -15,10 +15,10 @@ export const Root = () => (
     height={1080}
     fps={FPS}
     durationInFrames={300}
-    defaultProps={{timeline: null, music: null}}
+    defaultProps={{timeline: null, music: null, footage: null}}
     calculateMetadata={({props}) => {
       const timeline = props.timeline ?? buildTimeline(SCENES);
-      return {durationInFrames: timeline.durationInFrames, props: {timeline, music: props.music ?? null}};
+      return {durationInFrames: timeline.durationInFrames, props: {timeline, music: props.music ?? null, footage: props.footage ?? null}};
     }}
   />
 );

@@ -2,7 +2,7 @@
 
 ## Sumber
 
-- Proposal Kelompok 34 (latar belakang, tujuan, batasan, arsitektur, alur kerja, rencana pengembangan).
+- Proposal Kelompok 11 (latar belakang, tujuan, batasan, arsitektur, alur kerja, rencana pengembangan).
 - Mockup Figma `mockup_smartcity.pdf` (beranda, peta, lapor, notifikasi, edukasi).
 - Mockup perangkat keras `mockup_smartcity.pdf` halaman kedua (komponen, diagram alur).
 - Video draf sebelumnya dan dua video referensi (NAGARA, BIMA) untuk gaya penyampaian.

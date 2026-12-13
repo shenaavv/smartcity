@@ -23,7 +23,7 @@ const SceneFrame = ({scene, meta, children}) => {
   return <AbsoluteFill style={{opacity: Math.min(fin, fout)}}>{children}</AbsoluteFill>;
 };
 
-export const Video = ({timeline, music}) => (
+export const Video = ({timeline, music, footage}) => (
   <AbsoluteFill style={{background: C.paper, fontFamily: FONT, color: C.ink}}>
     {timeline.scenes.map((scene) => {
       const meta = META[scene.id];
@@ -31,7 +31,7 @@ export const Video = ({timeline, music}) => (
       return (
         <Sequence key={scene.id} from={scene.from} durationInFrames={scene.duration} name={scene.id}>
           <SceneFrame scene={scene} meta={meta}>
-            <Comp scene={scene} meta={meta} partLabel={PARTS[meta.part - 1]} />
+            <Comp scene={scene} meta={meta} partLabel={PARTS[meta.part - 1]} footage={footage} />
           </SceneFrame>
           {(scene.cues ?? []).map((cue) =>
             (cue.audio ?? []).map((a, k) => (

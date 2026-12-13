@@ -3,6 +3,7 @@ import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {C, FONT, BINS} from '../theme.js';
 import {CL, prog, pop, pulse, lerp, clamp01} from '../anim.js';
 import {Logo, Headline, Body, PartChip} from '../ui/Kit.jsx';
+import {Footage, FootageFrame, footageSrc} from '../ui/Footage.jsx';
 import {Icon} from '../ui/Icon.jsx';
 
 const Word = ({children, delay, frame, color = C.ink, size = 84}) => {
@@ -106,9 +107,10 @@ const BinTower = ({bin, x, y, appear, fill, scale = 1, selected}) => {
   );
 };
 
-export const Opening = ({scene}) => {
+export const Opening = ({scene, footage}) => {
   const f = useCurrentFrame();
   const c = scene.cues;
+  const clip = footageSrc(footage, 'opening');
   const titleIn = prog(f, 4, 22);
   const sceneIn = prog(f, 26, 26);
   const wave = pulse(f, c[3].from, 34);
@@ -153,17 +155,39 @@ export const Opening = ({scene}) => {
             GEMASTIK Smart City
           </div>
           <div style={{padding: '9px 18px', borderRadius: 999, border: `1.5px solid ${C.line}`, background: 'rgba(255,255,255,0.7)', fontSize: 21, fontWeight: 800, color: C.ink}}>
-            Kelompok 34
+            Kelompok 11
           </div>
         </div>
 
-        <div style={{marginTop: 30, display: 'flex', gap: 26, opacity: prog(f, 54, 18)}}>
-          {['Danuja Prasasta Bastu', 'Raya Ahmad Syarif', 'S. Farhan Baig'].map((n) => (
-            <div key={n} style={{display: 'flex', alignItems: 'center', gap: 8, fontSize: 21, fontWeight: 600, color: C.muted}}>
-              <span style={{width: 7, height: 7, borderRadius: 999, background: C.green}} />
-              {n}
+        <div style={{marginTop: 24, display: 'flex', flexDirection: 'column', gap: 7, opacity: prog(f, 54, 18)}}>
+          {[
+            ['Kanafira Vanesha Putri', '5027241010'],
+            ['S. Farhan Baig', '5027241097'],
+            ['Adiwidya Budi Pratama', '5027241012'],
+          ].map(([name, nrp]) => (
+            <div key={nrp} style={{display: 'flex', alignItems: 'center', gap: 9, fontSize: 20, fontWeight: 600, color: C.muted}}>
+              <span style={{width: 6, height: 6, borderRadius: 999, background: C.green}} />
+              <span>{name}</span>
+              <span style={{fontSize: 15, fontWeight: 700, color: C.faint}}>{nrp}</span>
             </div>
           ))}
+        </div>
+
+        <div
+          style={{
+            marginTop: 26,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 10,
+            padding: '10px 18px',
+            borderRadius: 14,
+            border: '1.5px dashed #B45309',
+            background: 'rgba(255,255,255,0.7)',
+            opacity: prog(f, 62, 18),
+          }}
+        >
+          <Icon name="MapPin" size={18} color={C.amberInk} />
+          <span style={{fontSize: 18, fontWeight: 700, color: C.amberInk}}>Rencana penempatan simulasi: Danau Infinits ITS</span>
         </div>
       </div>
 
@@ -235,6 +259,7 @@ export const Opening = ({scene}) => {
           </div>
         </div>
       </div>
+      {clip ? <FootageFrame src={clip} style={{right: 118, top: 194, width: 720, height: 600}} label="Rekaman lokasi" sub="Danau Infinits ITS · rekaman tim" /> : null}
     </AbsoluteFill>
   );
 };

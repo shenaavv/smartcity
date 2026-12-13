@@ -30,7 +30,7 @@ export const Closing = ({scene}) => {
 
       <div style={{position: 'absolute', left: 0, right: 0, top: 214, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: t1, transform: `translateY(${(1 - t1) * 18}px)`}}>
         <Logo size={74} wordColor={C.white} accent="#66E39A" />
-        <div style={{marginTop: 26, fontSize: 18, fontWeight: 800, letterSpacing: '0.16em', color: 'rgba(255,255,255,0.55)'}}>GEMASTIK · SMART CITY · KELOMPOK 34</div>
+        <div style={{marginTop: 26, fontSize: 18, fontWeight: 800, letterSpacing: '0.16em', color: 'rgba(255,255,255,0.55)'}}>GEMASTIK · SMART CITY · KELOMPOK 11</div>
       </div>
 
       <div style={{position: 'absolute', left: 0, right: 0, top: 424, textAlign: 'center', opacity: t2, transform: `translateY(${(1 - t2) * 16}px)`}}>
@@ -54,7 +54,7 @@ export const Closing = ({scene}) => {
       <div style={{position: 'absolute', left: 0, right: 0, top: 730, textAlign: 'center', opacity: t4, transform: `translateY(${(1 - t4) * 14}px)`}}>
         <div style={{fontSize: 42, fontWeight: 800, letterSpacing: '-0.02em'}}>Terima kasih.</div>
         <div style={{marginTop: 10, fontSize: 20, fontWeight: 600, color: 'rgba(255,255,255,0.6)'}}>
-          Danuja Prasasta Bastu · Raya Ahmad Syarif · S. Farhan Baig
+          Kanafira Vanesha Putri · S. Farhan Baig · Adiwidya Budi Pratama
         </div>
       </div>
     </AbsoluteFill>

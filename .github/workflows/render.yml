@@ -74,7 +74,7 @@ jobs:
           name: SmartWaste video final
           make_latest: true
           body: |
-            Video demonstrasi SmartWaste, GEMASTIK Smart City Kelompok 34.
+            Video demonstrasi SmartWaste, GEMASTIK Smart City Kelompok 11.
             Subtitle bahasa Indonesia tertanam, berkas SRT dan naskah disertakan.
             Rencana penempatan simulasi: Danau Infinits ITS.
           files: |

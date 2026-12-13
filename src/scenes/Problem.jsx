@@ -4,6 +4,7 @@ import {C, FONT} from '../theme.js';
 import {prog, lerp, pulse} from '../anim.js';
 import {PartChip, Headline, Body, Card} from '../ui/Kit.jsx';
 import {Icon} from '../ui/Icon.jsx';
+import {FootageFrame, footageSrc} from '../ui/Footage.jsx';
 
 const ProblemCard = ({t, icon, kicker, title, note, order, frame}) => {
   const on = prog(frame, t, 20);
@@ -36,9 +37,10 @@ const ProblemCard = ({t, icon, kicker, title, note, order, frame}) => {
   );
 };
 
-export const Problem = ({scene}) => {
+export const Problem = ({scene, footage}) => {
   const f = useCurrentFrame();
   const c = scene.cues;
+  const clip = footageSrc(footage, 'problem');
   const pileIn = prog(f, c[1].from, 30);
   const overflow = lerp(30, 96, prog(f, c[1].from, 90));
   const truckLate = prog(f, c[2].from + 20, 26);
@@ -144,6 +146,8 @@ export const Problem = ({scene}) => {
             </g>
           </svg>
         </div>
+
+        {clip ? <FootageFrame src={clip} style={{right: 0, top: 0, width: 760, height: 566}} radius={28} label="Rekaman lokasi" sub="Tempat sampah di tepi danau · rekaman tim" /> : null}
 
         <div
           style={{

@@ -1,6 +1,6 @@
 # SmartWaste — video demonstrasi final
 
-Video presentasi dan demonstrasi SmartWaste untuk GEMASTIK Smart City, Kelompok 34.
+Video presentasi dan demonstrasi SmartWaste untuk GEMASTIK Smart City, Kelompok 11.
 Dibuat dengan [Remotion](https://www.remotion.dev): setiap adegan adalah komponen React,
 jadi subtitle, animasi UI, dan animasi alur kerja semuanya sinkron dengan narasi.
 
@@ -16,7 +16,7 @@ di folder `stills/`.
 
 | Bagian | Adegan | Isi |
 |---|---|---|
-| 1 | `opening` | Judul, subjudul, identitas GEMASTIK Kelompok 34, tiga anggota |
+| 1 | `opening` | Judul, subjudul, identitas GEMASTIK Kelompok 11, tiga anggota |
 | 2 | `problem` | Pemantauan manual, penumpukan, jadwal tetap, partisipasi warga |
 | 3 | `site` | Rencana penempatan simulasi: tiga titik di Danau Infinits ITS |
 | 3 | `device` | Mockup alat: ESP32, A02YYUW, LoRa, baterai, buck converter, casing |
@@ -31,6 +31,26 @@ Semua angka pada video adalah **data contoh** untuk simulasi alur kerja, bukan h
 pengujian lapangan. Bagian 5 diberi tanda `SIMULASI ALUR KERJA`, dan adegan peta diberi
 tanda `Rencana penempatan simulasi: Danau Infinits ITS`.
 
+## Rekaman nyata (opsional, disarankan)
+
+Adegan yang memakai rekaman lokasi asli: pembuka, permasalahan, lokasi, dan alat.
+Simpan berkas rekaman ke folder `public/footage/` dengan nama berikut:
+
+| Berkas | Dipakai di | Isi yang disarankan |
+|---|---|---|
+| `public/footage/opening.mp4` | Pembuka | Tempat sampah di tepi Danau Infinits, kamera bergerak pelan |
+| `public/footage/problem.mp4` | Permasalahan | Tumpukan sampah, kondisi tempat sampah, petugas |
+| `public/footage/site.mp4` | Lokasi simulasi | Pandangan danau dan tiga titik penempatan |
+| `public/footage/device.mp4` | Alat | Unit sensor pada tutup tempat sampah, saat dirakit atau diuji |
+
+Format `.mp4` (H.264). Kalau berkas belum ada, adegan memakai ilustrasi, jadi render
+tetap berjalan. Begitu berkasnya ada, `npm run prepare` mencatatnya dan video otomatis
+memakai rekaman tersebut. Aplikasi, cara alat bekerja, arsitektur, dan simulasi alur kerja
+tetap berupa animasi.
+
+Untuk menambahkan berkas, di aplikasi ini buka Files, tekan +, lalu pilih berkas dari
+aplikasi Files. Setelah itu minta render ulang.
+
 ## Cara render
 
 Render berjalan di GitHub Actions karena proyek ini tidak butuh server sendiri.
@@ -38,7 +58,7 @@ Render berjalan di GitHub Actions karena proyek ini tidak butuh server sendiri.
 1. Buka tab **Actions** → **Render SmartWaste** → **Run workflow** untuk merender semuanya,
    atau push commit dengan pesan yang memuat `[render]`.
 2. Selesai render, video tersedia di dua tempat: artifact `smartwaste-video` pada halaman run,
-   dan rilis `video-final` di tab **Releases**.
+   dan rilis terbaru di tab **Releases**.
 3. Untuk sekadar memeriksa tampilan, push commit dengan pesan memuat `[stills]`.
    Adegan dirender jadi gambar di folder `stills/`, lalu di-commit otomatis.
 
@@ -88,7 +108,7 @@ scripts/
 ## Data yang dipakai
 
 - Naskah mengikuti proposal "SmartWaste: Sistem Pemantauan Kepenuhan Tempat Sampah dan
-  Pelaporan Masyarakat Berbasis Internet of Things" (Kelompok 34).
+  Pelaporan Masyarakat Berbasis Internet of Things" (Kelompok 11).
 - Perangkat keras sesuai proposal: ESP32 DevKit V1, sensor ultrasonik A02YYUW, baterai
   Li-ion 18650 dengan modul pengisi daya, buck converter, casing tahan air, PCB dan kabel jumper.
 - Jaringan memakai **LoRaWAN** (modul LoRa), menggantikan Wi-Fi, sesuai permintaan revisi.

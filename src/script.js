@@ -20,10 +20,10 @@ export const SCENES = [
     part: 1,
     cues: [
       {id: '01-1', text: 'Setiap hari tempat sampah terus terisi, dan petugas perlu tahu mana yang harus diangkut lebih dulu.'},
-      {id: '01-2', text: 'Kami dari Kelompok 34 memperkenalkan SmartWaste.'},
+      {id: '01-2', text: 'Kami dari Kelompok 11 memperkenalkan SmartWaste.'},
       {id: '01-3', text: 'Sistem pemantauan kepenuhan tempat sampah dan pelaporan masyarakat berbasis Internet of Things untuk pengelolaan sampah perkotaan.'},
       {id: '01-4', text: 'Alat sensor pada tempat sampah terhubung ke aplikasi yang dipakai warga, petugas, dan pengelola.'},
-      {id: '01-5', text: 'Proyek ini disusun oleh Danuja Prasasta Bastu, Raya Ahmad Syarif, dan S. Farhan Baig.', pause: 0.6},
+      {id: '01-5', text: 'Proyek ini disusun oleh Kanafira Vanesha Putri, S. Farhan Baig, dan Adiwidya Budi Pratama.', pause: 0.6},
     ],
   },
   {
@@ -181,7 +181,7 @@ export const SCENES = [
     cues: [
       {id: '15-1', text: 'SmartWaste menggabungkan pemantauan otomatis berbasis IoT dengan partisipasi warga melalui aplikasi digital.'},
       {id: '15-2', text: 'Harapannya, pengangkutan sampah menjadi lebih tepat waktu dan lingkungan menjadi lebih bersih.'},
-      {id: '15-3', text: 'Kami Kelompok 34. Terima kasih.', pause: 1.6},
+      {id: '15-3', text: 'Kami Kelompok 11. Terima kasih.', pause: 1.6},
     ],
   },
 ];
