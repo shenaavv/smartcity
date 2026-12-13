@@ -18,7 +18,7 @@ di folder `stills/`.
 |---|---|---|
 | 1 | `opening` | Judul, subjudul, identitas GEMASTIK Kelompok 11, tiga anggota |
 | 2 | `problem` | Rekaman nyata tumpukan sampah, lalu pemantauan manual dan jadwal tetap |
-| 3 | `site` | Rencana penempatan simulasi: tiga titik di Danau Infinits ITS |
+| 3 | `site` | Rencana penempatan simulasi: tiga titik di InfinITS Tekno Sains Park |
 | 3 | `device` | Mockup alat (animasi): ESP32, A02YYUW, LoRa, baterai, buck converter, casing |
 | 3 | `sensing` | Animasi sensor mengukur jarak lalu menghitung persentase isi |
 | 3 | `arch` | Animasi aliran data empat lapis dengan LoRaWAN dan ThingsBoard |
@@ -53,8 +53,9 @@ Untuk menambahkan atau menimpa berkas, di aplikasi ini buka Files, tekan +, lalu
 berkas dari aplikasi Files. Setelah itu minta render ulang. Kalau memakai rekaman sendiri,
 ubah juga teks kredit di `src/ui/Footage.jsx` dan daftar di `src/scenes/Closing.jsx`.
 
-Lokasi: **Infinits Park ITS** (sebelumnya tertulis Danau Infinits), ditandai sebagai
-rencana penempatan simulasi.
+Lokasi: **InfinITS Tekno Sains Park** (Jl. Arief Rahman Hakim, Keputih, Sukolilo, Surabaya),
+ditandai sebagai rencana penempatan simulasi. Peta pada video adalah ilustrasi denah
+kawasan, bukan tangkapan layar Google Maps.
 
 ## Cara render
 

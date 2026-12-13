@@ -30,7 +30,7 @@ export const Site = ({scene, footage}) => {
 
       <div style={{position: 'absolute', left: 110, top: 148, width: 780}}>
         <Headline size={58} color={C.ink}>Tiga unit di sekitar</Headline>
-        <Headline size={58} color={C.greenDark}>Infinits Park ITS.</Headline>
+        <Headline size={58} color={C.greenDark}>InfinITS Tekno Sains Park.</Headline>
         <Body size={22} style={{marginTop: 18, maxWidth: 700}}>
           Lokasi dipilih karena aktivitas pembuangan berjalan setiap hari, terjangkau petugas, dan mewakili kawasan kampus.
         </Body>
@@ -57,7 +57,8 @@ export const Site = ({scene, footage}) => {
           </div>
           <div style={{flex: 1}}>
             <div style={{fontSize: 14, fontWeight: 800, letterSpacing: '0.1em', color: C.amberInk}}>RENCANA PENEMPATAN SIMULASI</div>
-            <div style={{fontSize: 26, fontWeight: 800, color: C.ink, marginTop: 2}}>Infinits Park, ITS Surabaya</div>
+            <div style={{fontSize: 26, fontWeight: 800, color: C.ink, marginTop: 2}}>InfinITS Tekno Sains Park</div>
+            <div style={{fontSize: 15, color: C.sub, fontWeight: 600, marginTop: 2}}>Jl. Arief Rahman Hakim, Keputih, Sukolilo, Surabaya</div>
           </div>
           <div style={{display: 'flex', alignItems: 'center', gap: 7, opacity: 0.55 + halo * 0.45}}>
             <span style={{width: 9, height: 9, borderRadius: 999, background: C.green}} />

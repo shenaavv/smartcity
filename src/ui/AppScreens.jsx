@@ -276,7 +276,7 @@ export const ReportScreen = ({photo = 0, typed = '', category = null, pressed = 
           {photo > 0 ? (
             <div style={{position: 'absolute', inset: 0, opacity: Math.min(1, photo)}}>
               <PhotoScene />
-              <div style={{position: 'absolute', bottom: 6, left: 6, padding: '3px 7px', borderRadius: 7, background: 'rgba(15,23,42,0.72)', color: C.white, fontSize: 8.5, fontWeight: 700}}>IMG_2041 · Tepi timur Infinits Park</div>
+              <div style={{position: 'absolute', bottom: 6, left: 6, padding: '3px 7px', borderRadius: 7, background: 'rgba(15,23,42,0.72)', color: C.white, fontSize: 8.5, fontWeight: 700}}>IMG_2041 · Tepi timur InfinITS Park</div>
             </div>
           ) : (
             <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6}}>
@@ -292,7 +292,7 @@ export const ReportScreen = ({photo = 0, typed = '', category = null, pressed = 
         <div style={{marginTop: 9, display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px', borderRadius: 12, background: C.white, border: `1px solid ${C.line}`}}>
           <Icon name="MapPin" size={14} color={C.greenDark} />
           <div style={{flex: 1}}>
-            <div style={{fontSize: 10.5, fontWeight: 800, color: C.ink}}>Infinits Park ITS · Tepi timur</div>
+            <div style={{fontSize: 10.5, fontWeight: 800, color: C.ink}}>InfinITS Park · Tepi timur</div>
             <div style={{fontSize: 8.5, color: C.sub, fontWeight: 600}}>Lokasi saat ini</div>
           </div>
           <div style={{fontSize: 9.5, fontWeight: 800, color: C.greenDark}}>Ubah</div>

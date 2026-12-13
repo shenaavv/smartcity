@@ -41,7 +41,7 @@ export const SCENES = [
     id: 'site',
     part: 3,
     cues: [
-      {id: '03-1', text: 'Untuk prototipe, simulasi kami rencanakan pada tiga tempat sampah di Infinits Park ITS.'},
+      {id: '03-1', text: 'Untuk prototipe, simulasi kami rencanakan pada tiga tempat sampah di InfinITS Tekno Sains Park ITS.'},
       {id: '03-2', text: 'Titik ini adalah rencana penempatan, bukan pemasangan yang sudah berjalan.', pause: 0.4},
     ],
   },
@@ -98,7 +98,7 @@ export const SCENES = [
     joinPrev: true,
     joinNext: true,
     cues: [
-      {id: '08-1', text: 'Peta menampilkan titik tempat sampah di kawasan Infinits Park, dengan persentase isinya.'},
+      {id: '08-1', text: 'Peta menampilkan titik tempat sampah di kawasan InfinITS Tekno Sains Park, dengan persentase isinya.'},
       {id: '08-2', text: 'Pengguna memilih tempat sampah B, lalu lembar informasinya naik dari bawah.', pause: 0.3},
       {id: '08-3', text: 'Lembar itu memuat lokasi, persentase isi, waktu pembaruan, status sensor, dan jadwal angkut.'},
       {id: '08-4', text: 'Dari sini pengguna bisa membuka rute atau melaporkan masalah di titik ini.', pause: 0.6},
@@ -201,6 +201,7 @@ export const PRONOUNCE = [
   [/\bPCB\b/g, 'P C B'],
   [/\bB3\b/g, 'B tiga'],
   [/\bTPA\b/g, 'T P A'],
+  [/InfinITS/g, 'Infinits'],
   [/\bIoT\b/g, 'I o T'],
   [/\bITS\b/g, 'I T S'],
   [/S\. Farhan/g, 'S Farhan'],

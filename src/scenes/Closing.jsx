@@ -71,7 +71,7 @@ export const Closing = ({scene}) => {
                 ['Cuplikan stok', 'Pexels — Luis Adolfo Burgos (tumpukan sampah)'],
                 ['Cuplikan stok', 'Pexels — Oleh Sokolovsky (membuang sampah)'],
                 ['Proposal', 'SmartWaste, Kelompok 11, GEMASTIK Smart City'],
-                ['Lokasi simulasi', 'Infinits Park, Institut Teknologi Sepuluh Nopember'],
+                ['Lokasi simulasi', 'InfinITS Tekno Sains Park, Institut Teknologi Sepuluh Nopember'],
                 ['Sensor dan papan', 'DFRobot A02YYUW (SEN0311); ESP32 DevKit V1'],
                 ['Platform dan data', 'ThingsBoard; SIPSN Kementerian Lingkungan Hidup'],
               ].map(([k, v]) => (

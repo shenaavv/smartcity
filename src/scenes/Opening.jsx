@@ -164,7 +164,7 @@ export const Opening = ({scene, footage}) => {
           }}
         >
           <Icon name="MapPin" size={18} color={C.amberInk} />
-          <span style={{fontSize: 18, fontWeight: 700, color: C.amberInk}}>Rencana penempatan simulasi: Infinits Park ITS</span>
+          <span style={{fontSize: 18, fontWeight: 700, color: C.amberInk}}>Rencana penempatan simulasi: InfinITS Tekno Sains Park</span>
         </div>
       </div>
 
@@ -200,7 +200,7 @@ export const Opening = ({scene, footage}) => {
           <ellipse cx="360" cy="300" rx="230" ry="150" fill="url(#op-lake)" />
           <ellipse cx="360" cy="300" rx="230" ry="150" fill="none" stroke="#8FC0D8" strokeWidth="2" />
           <path d="M150 190 Q250 260 250 350 T360 470" stroke="#F6F3E6" strokeWidth="22" fill="none" strokeLinecap="round" opacity="0.9" />
-          <text x="360" y="296" textAnchor="middle" fontSize="26" fontWeight="800" fill={C.lakeInk} fontFamily={FONT}>Infinits Park</text>
+          <text x="360" y="296" textAnchor="middle" fontSize="24" fontWeight="800" fill={C.lakeInk} fontFamily={FONT}>InfinITS Park</text>
           <text x="360" y="324" textAnchor="middle" fontSize="18" fontWeight="600" fill={C.lakeInk} opacity="0.8" fontFamily={FONT}>ITS Surabaya</text>
           {/* sinyal LoRa */}
           <g transform="translate(590 108)" opacity={0.9}>

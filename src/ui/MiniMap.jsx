@@ -40,7 +40,7 @@ export const MiniMap = ({width = 900, pins = [], selected = null, showLabels = t
       />
       <path d="M372 214 Q412 178 470 184" stroke="#FFFFFF" strokeWidth="7" fill="none" opacity="0.5" strokeLinecap="round" />
       <text x={470} y={318} textAnchor="middle" fontSize="21" fontWeight="700" fill={C.lakeInk} fontFamily={FONT}>
-        Infinits Park
+        InfinITS Park
       </text>
       <text x={470} y={346} textAnchor="middle" fontSize="16" fontWeight="600" fill={C.lakeInk} opacity="0.75" fontFamily={FONT}>
         ITS Surabaya

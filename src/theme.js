@@ -35,9 +35,9 @@ export const statusSoft = (p) => (p >= 80 ? C.redSoft : p >= 55 ? C.amberSoft : 
 export const statusInk = (p) => (p >= 80 ? '#B91C1C' : p >= 55 ? C.amberInk : C.greenDark);
 export const statusLabel = (p) => (p >= 80 ? 'Hampir penuh' : p >= 55 ? 'Setengah terisi' : 'Masih lega');
 
-// Data simulasi: tiga unit prototipe (batasan proposal) di Infinits Park ITS.
+// Data simulasi: tiga unit prototipe (batasan proposal) di InfinITS Tekno Sains Park ITS.
 export const BINS = [
-  {id: 'A', name: 'Tempat Sampah A', place: 'Tepi utara Infinits Park', dist: '60 m', fill: 85},
-  {id: 'B', name: 'Tempat Sampah B', place: 'Tepi timur Infinits Park', dist: '140 m', fill: 62},
-  {id: 'C', name: 'Tempat Sampah C', place: 'Tepi selatan Infinits Park', dist: '210 m', fill: 24},
+  {id: 'A', name: 'Tempat Sampah A', place: 'Utara InfinITS Park', dist: '60 m', fill: 85},
+  {id: 'B', name: 'Tempat Sampah B', place: 'Timur InfinITS Park', dist: '140 m', fill: 62},
+  {id: 'C', name: 'Tempat Sampah C', place: 'Selatan InfinITS Park', dist: '210 m', fill: 24},
 ];
