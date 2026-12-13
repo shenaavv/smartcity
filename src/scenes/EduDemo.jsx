@@ -18,19 +18,20 @@ export const EduDemo = ({scene}) => {
         part={4}
         kicker="Bagian 4 · Demonstrasi aplikasi"
         title="Edukasi: memilah sebelum dibuang."
-        sub="Panduan singkat tiga golongan sampah, dengan contoh yang dekat dengan kehidupan sehari-hari."
+        sub="Tiga golongan sampah, dengan contoh yang dekat sehari-hari."
         points={[
-          {icon: 'BookOpen', label: 'Panduan pemilahan', note: 'Tiga kartu golongan sampah dalam satu layar.', from: c[0].from, tone: 'green'},
-          {icon: 'Sprout', label: 'Organik', note: 'Sisa makanan, daun kering, kulit buah: jadi kompos.', from: c[1].from, tone: 'green', highlight: true},
-          {icon: 'Recycle', label: 'Anorganik', note: 'Plastik, kertas, kaleng, kaca: bersihkan lalu pisahkan.', from: c[2].from, tone: 'blue', highlight: true},
-          {icon: 'TriangleAlert', label: 'B3', note: 'Baterai, lampu, obat kedaluwarsa: serahkan ke titik khusus.', from: c[3].from, tone: 'amber', highlight: true},
-          {icon: 'Sparkles', label: 'Pesan penutup', note: 'Memilah dari rumah mempercepat daur ulang dan mengurangi TPA.', from: c[4].from, tone: 'green'},
+          {icon: 'BookOpen', label: 'Panduan pemilahan', note: 'Tiga kartu golongan dalam satu layar.', from: c[0].from, tone: 'green'},
+          {icon: 'Sprout', label: 'Organik', note: 'Sisa makanan, daun kering, kulit buah.', from: c[1].from, tone: 'green', highlight: true},
+          {icon: 'Recycle', label: 'Anorganik', note: 'Plastik, kertas, kaleng, kaca.', from: c[2].from, tone: 'blue', highlight: true},
+          {icon: 'TriangleAlert', label: 'B3', note: 'Baterai, lampu, obat kedaluwarsa.', from: c[3].from, tone: 'amber', highlight: true},
+          {icon: 'Sparkles', label: 'Pesan penutup', note: 'Memilah mempercepat daur ulang.', from: c[4].from, tone: 'green'},
         ]}
         phone={<EduScreen focus={focus} drop={drop} />}
       />
-      <div style={{position: 'absolute', right: 226, top: 194, width: 356, height: 128, borderRadius: 20, border: `2px solid ${C.green}`, opacity: focus === 'organik' ? 0.55 : 0.12}} />
-      <div style={{position: 'absolute', right: 226, top: 334, width: 356, height: 128, borderRadius: 20, border: `2px solid ${C.blue}`, opacity: focus === 'anorganik' ? 0.55 : 0.12}} />
-      <div style={{position: 'absolute', right: 226, top: 474, width: 356, height: 128, borderRadius: 20, border: `2px solid ${C.amber}`, opacity: focus === 'b3' ? 0.55 : 0.12}} />
+      <div style={{position: 'absolute', left: 110, bottom: 176, display: 'flex', alignItems: 'center', gap: 9, opacity: prog(f, c[4].from, 16)}}>
+        <Icon name="Sparkles" size={17} color={C.greenDark} />
+        <span style={{fontSize: 18, fontWeight: 700, color: C.muted}}>Memilah dari rumah mempercepat daur ulang di TPS</span>
+      </div>
     </AbsoluteFill>
   );
 };

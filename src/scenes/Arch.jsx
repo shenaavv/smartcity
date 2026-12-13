@@ -80,11 +80,11 @@ export const Arch = ({scene}) => {
         <Connector x1={X[0] + W + 18} x2={X[1] - 18} y={572} on={p12} />
         <Connector x1={X[1] + W + 18} x2={X[2] - 18} y={572} on={p23} />
         <Connector x1={X[2] + W + 18} x2={X[3] - 18} y={572} on={p34} />
-        <path d={`M${X[3] + W / 2} 834 V880 H${X[2] + W / 2}`} stroke={C.blue} strokeWidth="3" strokeDasharray="9 8" fill="none" opacity={api * 0.9} />
-        <path d={`M${X[2] + W / 2 + 14} 880 l-16 -8 v16 Z`} fill={C.blue} opacity={api} />
+        <path d={`M${X[3] + W / 2} 744 V800 H${X[2] + W / 2}`} stroke={C.blue} strokeWidth="3" strokeDasharray="9 8" fill="none" opacity={api * 0.9} />
+        <path d={`M${X[2] + W / 2 + 14} 800 l-16 -8 v16 Z`} fill={C.blue} opacity={api} />
       </svg>
 
-      <div style={{position: 'absolute', left: 110, bottom: 150, display: 'flex', alignItems: 'center', gap: 10, opacity: prog(f, c[3].from + 30, 20)}}>
+      <div style={{position: 'absolute', left: 110, bottom: 176, display: 'flex', alignItems: 'center', gap: 10, opacity: prog(f, c[4].from + 20, 20)}}>
         <Icon name="Route" size={18} color={C.blue} />
         <span style={{fontSize: 18, fontWeight: 700, color: C.blue}}>Aplikasi mengambil data dari ThingsBoard lewat REST API</span>
       </div>
@@ -100,7 +100,7 @@ export const Arch = ({scene}) => {
               left: X[i],
               top: 268,
               width: W,
-              height: 560,
+              height: 470,
               borderRadius: 26,
               background: isHi ? C.white : 'rgba(255,255,255,0.72)',
               border: `1.5px solid ${isHi ? C.green : C.line}`,
@@ -124,21 +124,24 @@ export const Arch = ({scene}) => {
             </div>
             <div style={{fontSize: 25, fontWeight: 800, color: C.ink, marginTop: 14, letterSpacing: '-0.02em', lineHeight: 1.15}}>{l.title}</div>
             <div style={{marginTop: 16, display: 'flex', flexDirection: 'column', gap: 9}}>
-              {l.items.map((it) => (
-                <div key={it} style={{display: 'flex', alignItems: 'flex-start', gap: 8}}>
-                  <span style={{width: 6, height: 6, borderRadius: 999, background: isHi ? C.green : C.faint, marginTop: 8, flexShrink: 0}} />
-                  <span style={{fontSize: 17, fontWeight: 600, color: C.muted, lineHeight: 1.4}}>{it}</span>
+              {l.items.map((it) => {
+                const hot = l.id === 'platform' && it.startsWith('Rule chain') && rule > 0.35;
+                return (
+                  <div key={it} style={{display: 'flex', alignItems: 'flex-start', gap: 8}}>
+                    <span style={{width: 6, height: 6, borderRadius: 999, background: hot ? C.red : isHi ? C.green : C.faint, marginTop: 8, flexShrink: 0}} />
+                    <span style={{fontSize: 17, fontWeight: 600, color: hot ? '#B91C1C' : C.muted, lineHeight: 1.4}}>{it}</span>
+                  </div>
+                );
+              })}
+              {l.id === 'platform' ? (
+                <div style={{alignSelf: 'flex-start', marginTop: 2, padding: '5px 9px', borderRadius: 9, background: hot ? C.redSoft : '#F1F5F1', border: `1px solid ${hot ? C.red : C.line}`, fontSize: 13, fontWeight: 800, color: hot ? '#B91C1C' : C.sub}}>
+                  ≥ 80% → peringatan
                 </div>
-              ))}
+              ) : null}
             </div>
-            <div style={{position: 'absolute', left: 22, right: 22, bottom: 20, paddingTop: 12, borderTop: `1px solid ${C.line}`}}>
-              <div style={{fontSize: 15, fontWeight: 600, color: C.faint, lineHeight: 1.4}}>{l.note}</div>
+            <div style={{position: 'absolute', left: 22, right: 22, bottom: 18, paddingTop: 10, borderTop: `1px solid ${C.line}`}}>
+              <div style={{fontSize: 14, fontWeight: 600, color: C.faint, lineHeight: 1.4}}>{l.note}</div>
             </div>
-            {l.id === 'platform' ? (
-              <div style={{position: 'absolute', right: -10, top: 218, padding: '8px 12px', borderRadius: 12, background: C.red, color: C.white, fontSize: 14, fontWeight: 800, transform: `scale(${1 + rule * 0.06})`, boxShadow: '0 14px 24px -16px rgba(220,38,38,0.9)'}}>
-                ≥ 80% → peringatan
-              </div>
-            ) : null}
           </div>
         );
       })}

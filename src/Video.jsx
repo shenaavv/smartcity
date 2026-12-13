@@ -5,6 +5,7 @@ import {SCENE_COMPONENTS} from './scenes/index.js';
 import {Subtitles} from './Subtitles.jsx';
 import {C, FONT} from './theme.js';
 import {CL} from './anim.js';
+import {NARRATION_RATE} from './timeline.js';
 
 const META = Object.fromEntries(SCENES.map((s) => [s.id, s]));
 
@@ -28,7 +29,7 @@ export const Video = ({timeline, music}) => (
           {(scene.cues ?? []).map((cue) =>
             (cue.audio ?? []).map((a, k) => (
               <Sequence key={`${cue.id}-${k}`} from={cue.from + a.from} durationInFrames={a.duration} name={`narasi ${cue.id}.${k}`}>
-                <Html5Audio src={staticFile(a.src)} volume={1} />
+                <Html5Audio src={staticFile(a.src)} volume={1} playbackRate={NARRATION_RATE} preservePitch />
               </Sequence>
             )),
           )}

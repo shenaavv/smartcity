@@ -13,7 +13,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {SCENES, PRONOUNCE} from '../src/script.js';
-import {buildTimeline, FPS} from '../src/timeline.js';
+import {buildTimeline, FPS, NARRATION_RATE} from '../src/timeline.js';
 import {soundDuration} from './sound.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -214,6 +214,7 @@ async function main() {
           log(`durasi rekaman gagal dibaca: ${rec}`);
         }
         if (!Number.isFinite(sec) || sec <= 0.2) sec = Math.max(1.6, cue.text.length / 14.5);
+        sec = sec / NARRATION_RATE;
         durations[cue.id] = sec + 0.15;
         audioByCue[cue.id] = [{src: rec, from: 0, duration: Math.max(1, Math.round((sec + 0.15) * FPS))}];
         continue;
@@ -244,6 +245,7 @@ async function main() {
           sec = Math.max(1.6, chunks[i].length / 14.5);
           log(`durasi ${path.basename(file)} diisi perkiraan ${sec.toFixed(1)} detik`);
         }
+        sec = sec / NARRATION_RATE;
         files.push({
           src: `voice/tts/${path.basename(file)}`,
           from: Math.round(total * FPS),

@@ -17,13 +17,13 @@ export const NotifDemo = ({scene}) => {
         frame={f}
         part={4}
         kicker="Bagian 4 · Demonstrasi aplikasi"
-        title="Notifikasi: kabar yang perlu ditindak."
-        sub="Peringatan dibuat otomatis dari ambang batas, ditambah kabar status laporan dan pengingat pemilahan."
+        title="Notifikasi: kabar yang penting."
+        sub="Peringatan dari ambang batas, ditambah status laporan dan pengingat."
         points={[
-          {icon: 'Bell', label: 'Peringatan masuk', note: 'Muncul sebagai notifikasi saat isi melewati 80%.', from: c[0].from, tone: 'red', highlight: true},
-          {icon: 'TriangleAlert', label: 'Hampir penuh', note: 'Tempat Sampah A 85%, angkut hari ini pukul 16.00.', from: c[1].from, tone: 'amber', highlight: true},
-          {icon: 'CircleCheck', label: 'Laporan selesai', note: 'Petugas sudah membersihkan, warga diberi kabar.', from: c[2].from, tone: 'green'},
-          {icon: 'CalendarClock', label: 'Jadwal dan pengingat', note: 'Jadwal angkut besok 07.00 dan pengingat memilah.', from: c[3].from, tone: 'blue'},
+          {icon: 'Bell', label: 'Peringatan masuk', note: 'Muncul saat isi melewati 80%.', from: c[0].from, tone: 'red', highlight: true},
+          {icon: 'TriangleAlert', label: 'Hampir penuh', note: 'Tempat Sampah A 85%, angkut 16.00.', from: c[1].from, tone: 'amber', highlight: true},
+          {icon: 'CircleCheck', label: 'Laporan selesai', note: 'Petugas sudah membersihkan tumpukan.', from: c[2].from, tone: 'green'},
+          {icon: 'CalendarClock', label: 'Jadwal dan pengingat', note: 'Angkut besok 07.00, pengingat memilah.', from: c[3].from, tone: 'blue'},
         ]}
         phone={
           <div style={{position: 'absolute', inset: 0}}>
@@ -31,9 +31,10 @@ export const NotifDemo = ({scene}) => {
           </div>
         }
       />
-      <div style={{position: 'absolute', right: 222, top: 72, width: 368, height: 76, borderRadius: 18, border: `2px solid ${C.green}`, opacity: push * 0.7}} />
-      <div style={{position: 'absolute', right: 226, top: 188, width: 356, height: 108, borderRadius: 18, border: `2px solid ${C.red}`, opacity: f >= c[1].from ? 0.55 : 0.12}} />
-      <div style={{position: 'absolute', right: 226, top: 408, width: 356, height: 92, borderRadius: 18, border: `2px solid ${C.green}`, opacity: f >= c[2].from ? 0.5 : 0.12}} />
+      <div style={{position: 'absolute', left: 110, bottom: 176, display: 'flex', alignItems: 'center', gap: 9, opacity: prog(f, c[0].from + 10, 14)}}>
+        <Icon name="Bell" size={17} color={C.amberInk} />
+        <span style={{fontSize: 18, fontWeight: 700, color: C.muted}}>Peringatan otomatis dari ambang 80% di ThingsBoard</span>
+      </div>
     </AbsoluteFill>
   );
 };

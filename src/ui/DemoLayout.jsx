@@ -1,7 +1,7 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill} from 'remotion';
 import {C, FONT} from '../theme.js';
-import {prog, clamp01, pulse} from '../anim.js';
+import {prog, pulse} from '../anim.js';
 import {PartChip, Body} from './Kit.jsx';
 import {Icon} from './Icon.jsx';
 import {Phone} from './AppScreens.jsx';
@@ -13,23 +13,12 @@ const TONE = {
   blue: {bg: C.blueSoft, fg: '#1D4ED8'},
 };
 
-export const Wipe = ({frame, start, from = 0, to = 1, center, color = C.green}) => {
+export const Wipe = ({frame, start, center, color = C.green}) => {
   const t = prog(frame, start, 12);
-  const r = 300 + 1500 * t;
+  if (t <= 0) return null;
+  const r = 1600 * t;
   return (
-    <div
-      style={{
-        position: 'absolute',
-        left: center[0] - r,
-        top: center[1] - r,
-        width: r * 2,
-        height: r * 2,
-        borderRadius: 9999,
-        background: color,
-        opacity: from + (to - from) * 1,
-        transform: 'translateZ(0)',
-      }}
-    />
+    <div style={{position: 'absolute', left: center[0] - r, top: center[1] - r, width: r * 2, height: r * 2, borderRadius: 9999, background: color}} />
   );
 };
 
@@ -39,12 +28,12 @@ export const DemoScene = ({part, kicker, title, sub, points = [], phone, frame, 
     <div style={{position: 'absolute', left: 110, top: 72}}>
       <PartChip tone="dark">{kicker}</PartChip>
     </div>
-    <div style={{position: 'absolute', left: 110, top: 142, width: 1020}}>
-      <div style={{fontSize: 54, fontWeight: 800, letterSpacing: '-0.03em', color: C.ink, lineHeight: 1.1}}>{title}</div>
-      {sub ? <Body size={23} style={{marginTop: 12, maxWidth: 900}}>{sub}</Body> : null}
+    <div style={{position: 'absolute', left: 110, top: 142, width: 1030}}>
+      <div style={{fontSize: 47, fontWeight: 800, letterSpacing: '-0.03em', color: C.ink, lineHeight: 1.12}}>{title}</div>
+      {sub ? <Body size={21} style={{marginTop: 10, maxWidth: 980}}>{sub}</Body> : null}
     </div>
 
-    <div style={{position: 'absolute', left: 110, top: 306, width: 1000, display: 'flex', flexDirection: 'column', gap: 12}}>
+    <div style={{position: 'absolute', left: 110, top: 330, width: 1010, display: 'flex', flexDirection: 'column', gap: 10}}>
       {points.map((p, i) => {
         const t = prog(frame, p.from, 18);
         const tone = TONE[p.tone ?? 'green'];
@@ -55,9 +44,9 @@ export const DemoScene = ({part, kicker, title, sub, points = [], phone, frame, 
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: 16,
-              padding: '16px 20px',
-              borderRadius: 18,
+              gap: 14,
+              padding: '13px 18px',
+              borderRadius: 16,
               background: C.white,
               border: `1.5px solid ${glow > 0.4 ? tone.fg : C.line}`,
               opacity: t,
@@ -65,29 +54,27 @@ export const DemoScene = ({part, kicker, title, sub, points = [], phone, frame, 
               boxShadow: glow > 0.4 ? `0 22px 36px -30px ${tone.fg}` : '0 18px 30px -30px rgba(15,23,42,0.4)',
             }}
           >
-            <div style={{width: 48, height: 48, borderRadius: 14, background: tone.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>
-              <Icon name={p.icon} size={23} color={tone.fg} />
+            <div style={{width: 42, height: 42, borderRadius: 13, background: tone.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>
+              <Icon name={p.icon} size={21} color={tone.fg} />
             </div>
-            <div style={{flex: 1}}>
-              <div style={{fontSize: 24, fontWeight: 800, color: C.ink, letterSpacing: '-0.01em'}}>{p.label}</div>
-              {p.note ? <div style={{fontSize: 18, color: C.sub, fontWeight: 600, marginTop: 3, lineHeight: 1.4}}>{p.note}</div> : null}
+            <div style={{flex: 1, minWidth: 0}}>
+              <div style={{fontSize: 21, fontWeight: 800, color: C.ink, letterSpacing: '-0.01em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{p.label}</div>
+              {p.note ? <div style={{fontSize: 16, color: C.sub, fontWeight: 600, marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{p.note}</div> : null}
             </div>
-            {p.value ? <div style={{fontSize: 27, fontWeight: 800, color: tone.fg, fontVariantNumeric: 'tabular-nums'}}>{p.value}</div> : null}
+            {p.value ? <div style={{fontSize: 25, fontWeight: 800, color: tone.fg, fontVariantNumeric: 'tabular-nums'}}>{p.value}</div> : null}
           </div>
         );
       })}
     </div>
 
-    <div style={{position: 'absolute', left: 110, bottom: 176, display: 'flex', alignItems: 'center', gap: 10, opacity: prog(frame, 20, 20)}}>
+    <div style={{position: 'absolute', left: 110, bottom: 170, display: 'flex', alignItems: 'center', gap: 10, opacity: prog(frame, 20, 20)}}>
       <Icon name="Info" size={16} color={C.faint} />
-      <span style={{fontSize: 17, fontWeight: 600, color: C.faint}}>{badge}</span>
+      <span style={{fontSize: 16, fontWeight: 600, color: C.faint}}>{badge}</span>
     </div>
 
-    <div style={{position: 'absolute', right: 210, top: 56}}>
+    <div style={{position: 'absolute', right: 150, top: 56}}>
       <Phone>{phone}</Phone>
     </div>
-    <div style={{position: 'absolute', right: 0, top: 0, width: 30, height: 1080, background: `linear-gradient(90deg,rgba(233,240,234,0.9),rgba(233,240,234,0))`}} />
-    <div style={{position: 'absolute', left: 760, top: 0, width: 5, height: 1080, background: accent, opacity: 0.16}} />
   </AbsoluteFill>
 );
 

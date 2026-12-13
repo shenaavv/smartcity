@@ -27,13 +27,13 @@ export const ReportDemo = ({scene}) => {
         part={4}
         kicker="Bagian 4 · Demonstrasi aplikasi"
         title="Lapor: dari warga ke petugas."
-        sub="Satu laporan membawa foto, lokasi, kategori, dan deskripsi singkat, lalu diteruskan ke petugas."
+        sub="Satu laporan membawa foto, lokasi, kategori, dan deskripsi."
         points={[
-          {icon: 'Camera', label: 'Foto kondisi', note: 'Warga memotret tumpukan sampah di sekitar titik.', from: c[1].from, tone: 'green', highlight: true},
-          {icon: 'MapPin', label: 'Lokasi otomatis', note: 'Lokasi terisi dari posisi saat ini dan masih bisa diubah.', from: c[2].from, tone: 'blue'},
-          {icon: 'ListChecks', label: 'Kategori masalah', note: 'Sampah menumpuk, tempat sampah rusak, pembuangan liar, bau.', from: c[3].from, tone: 'amber', highlight: true},
-          {icon: 'Send', label: 'Laporan terkirim', note: 'Nomor laporan dibuat, lalu diteruskan ke petugas.', from: c[4].from, tone: 'green', highlight: true},
-          {icon: 'Bell', label: 'Kabar saat selesai', note: 'Warga menerima notifikasi setelah laporan ditangani.', from: c[5].from, tone: 'blue'},
+          {icon: 'Camera', label: 'Foto kondisi', note: 'Memotret tumpukan di sekitar titik.', from: c[1].from, tone: 'green', highlight: true},
+          {icon: 'MapPin', label: 'Lokasi otomatis', note: 'Terisi dari posisi saat ini, bisa diubah.', from: c[2].from, tone: 'blue'},
+          {icon: 'ListChecks', label: 'Kategori masalah', note: 'Sampah menumpuk dipilih untuk laporan ini.', from: c[3].from, tone: 'amber', highlight: true},
+          {icon: 'Send', label: 'Laporan terkirim', note: 'Nomor laporan dibuat, diteruskan ke petugas.', from: c[4].from, tone: 'green', highlight: true},
+          {icon: 'Bell', label: 'Kabar saat selesai', note: 'Notifikasi setelah laporan ditangani.', from: c[5].from, tone: 'blue'},
         ]}
         phone={
           <ReportScreen
@@ -47,10 +47,10 @@ export const ReportDemo = ({scene}) => {
         }
       />
 
-      <div style={{position: 'absolute', right: 226, top: 178, width: 356, height: 168, borderRadius: 22, border: `2px solid ${C.green}`, opacity: photo > 0.4 ? 0.55 : 0.2}} />
-      <div style={{position: 'absolute', right: 226, top: 480, width: 356, height: 110, borderRadius: 18, border: `2px solid ${C.amber}`, opacity: catOn ? 0.6 : 0.15}} />
-      <div style={{position: 'absolute', right: 236, top: 820, width: 336, height: 56, borderRadius: 14, border: `2px solid ${C.green}`, opacity: 0.2 + pressed * 0.6}} />
-      <div style={{position: 'absolute', right: 222, top: 72, width: 368, height: 74, borderRadius: 18, border: `2px solid ${C.green}`, opacity: banner * 0.7}} />
+      <div style={{position: 'absolute', left: 110, bottom: 176, display: 'flex', alignItems: 'center', gap: 9, opacity: prog(f, c[1].from + 20, 14)}}>
+        <Icon name="Camera" size={17} color={C.greenDark} />
+        <span style={{fontSize: 18, fontWeight: 700, color: C.muted}}>Foto, lokasi, kategori, deskripsi, lalu kirim</span>
+      </div>
     </AbsoluteFill>
   );
 };

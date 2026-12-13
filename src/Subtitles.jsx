@@ -23,17 +23,17 @@ export const Subtitles = ({timeline}) => {
   const fade = Math.min(3, Math.floor((active.en - active.st) / 3));
   const o = interpolate(frame, [active.st, active.st + fade, active.en - fade, active.en], [0, 1, 1, 0], CL);
   return (
-    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 38, pointerEvents: 'none'}}>
+    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 34, pointerEvents: 'none'}}>
       <div
         style={{
-          maxWidth: 1480,
-          padding: '12px 30px 14px',
-          borderRadius: 14,
-          background: 'rgba(15, 23, 42, 0.82)',
+          maxWidth: 1360,
+          padding: '9px 24px 11px',
+          borderRadius: 12,
+          background: 'rgba(15, 23, 42, 0.84)',
           color: C.white,
           fontFamily: FONT,
-          fontSize: 40,
-          lineHeight: 1.3,
+          fontSize: 35,
+          lineHeight: 1.28,
           fontWeight: 600,
           textAlign: 'center',
           opacity: o,

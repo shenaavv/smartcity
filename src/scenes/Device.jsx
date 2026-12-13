@@ -16,6 +16,7 @@ const ROWS = [
 
 const LidCutaway = ({f, c, fill, sonar, hi}) => {
   const dist = lerp(64, 34, prog(f, c[2].from, 110));
+  const surface = 214 + (344 * (100 - fill)) / 100;
   return (
     <svg width={720} height={620} viewBox="0 0 720 620" style={{overflow: 'visible'}}>
       <defs>
@@ -33,82 +34,62 @@ const LidCutaway = ({f, c, fill, sonar, hi}) => {
       </defs>
 
       {/* tutup */}
-      <g>
-        <rect x={190} y={168} width={340} height={54} rx={16} fill={C.ink} />
-        <rect x={268} y={140} width={184} height={34} rx={12} fill={C.ink} />
-        <rect x={206} y={182} width={308} height={12} rx={6} fill="rgba(255,255,255,0.18)" />
-      </g>
+      <rect x={190} y={162} width={340} height={50} rx={15} fill={C.ink} />
+      <rect x={266} y={136} width={188} height={32} rx={11} fill={C.ink} />
+      <rect x={206} y={176} width={308} height={10} rx={5} fill="rgba(255,255,255,0.18)" />
 
       {/* badan */}
       <path d="M212 214 h296 l-24 322 a26 26 0 0 1 -26 22 H262 a26 26 0 0 1 -26 -22 Z" fill="url(#bin-body)" stroke="#C7D3C9" strokeWidth="4" />
       <g clipPath="url(#bin-clip)">
-        <rect x={200} y={214 + (400 * (100 - fill)) / 100} width={320} height={400} fill="url(#bin-trash)" />
-        <path d={`M200 ${214 + (400 * (100 - fill)) / 100} q160 -22 320 0`} fill="none" stroke="#B9A46C" strokeWidth="4" />
-        <g fill="#C0AC74" opacity="0.8">
-          <rect x={246} y={330} width={52} height={16} rx={6} transform="rotate(-8 272 338)" />
-          <rect x={356} y={366} width={44} height={14} rx={6} transform="rotate(6 378 373)" />
-          <rect x={286} y={430} width={48} height={14} rx={6} transform="rotate(4 310 437)" />
+        <rect x={196} y={surface} width={328} height={566 - surface} fill="url(#bin-trash)" />
+        <path d={`M196 ${surface} q164 -18 328 0`} fill="none" stroke="#B9A46C" strokeWidth="4" />
+        <g fill="#C0AC74" opacity="0.85">
+          <rect x={246} y={Math.max(300, surface + 46)} width={48} height={14} rx={5} transform="rotate(-8 270 353)" />
+          <rect x={352} y={Math.max(330, surface + 84)} width={40} height={13} rx={5} transform="rotate(6 372 391)" />
+          <rect x={286} y={Math.max(380, surface + 150)} width={44} height={13} rx={5} transform="rotate(4 308 437)" />
         </g>
       </g>
 
       {/* modul di dalam tutup */}
-      <g transform="translate(360 196)">
-        <rect x={-58} y={-2} width={116} height={30} rx={8} fill={hi === 'sen' ? C.greenDark : '#26403A'} />
-        <circle cx={-24} cy={13} r={7} fill={hi === 'sen' ? '#B9F6C7' : '#7BB899'} />
-        <circle cx={24} cy={13} r={7} fill={hi === 'sen' ? '#B9F6C7' : '#7BB899'} />
-        <text x={0} y={-10} textAnchor="middle" fontSize="13" fontWeight="800" fill={C.muted} fontFamily={FONT}>
-          A02YYUW
-        </text>
-        {/* antena LoRa */}
+      <g transform="translate(360 198)">
+        <rect x={-58} y={-2} width={116} height={28} rx={8} fill={hi === 'sen' ? C.greenDark : '#26403A'} />
+        <circle cx={-24} cy={12} r={6} fill={hi === 'sen' ? '#B9F6C7' : '#7BB899'} />
+        <circle cx={24} cy={12} r={6} fill={hi === 'sen' ? '#B9F6C7' : '#7BB899'} />
         <g opacity={hi === 'lora' ? 1 : 0.85}>
-          <rect x={62} y={-34} width={10} height={36} rx={4} fill={C.ink} />
-          <path d="M67 -34 v-30" stroke={C.ink} strokeWidth="5" strokeLinecap="round" />
+          <rect x={60} y={-32} width={9} height={34} rx={4} fill={C.ink} />
+          <path d="M64.5 -32 v-28" stroke={C.ink} strokeWidth="4" strokeLinecap="round" />
         </g>
       </g>
 
       {/* gelombang sonar */}
       <g opacity={sonar}>
         {[0, 1, 2].map((k) => (
-          <path
-            key={k}
-            d={`M${300 + k * 24} 226 q60 ${34 + k * 20} 120 0`}
-            stroke={C.green}
-            strokeWidth={4}
-            fill="none"
-            strokeLinecap="round"
-            opacity={1 - k * 0.28}
-          />
+          <path key={k} d={`M${300 + k * 26} 224 q${56 + k * 14} ${34 + k * 18} ${112 - k * 12} 0`} stroke={C.green} strokeWidth={4} fill="none" strokeLinecap="round" opacity={1 - k * 0.26} />
         ))}
       </g>
-      <path d="M360 214 V600" stroke={C.green} strokeWidth="3" strokeDasharray="8 10" opacity={sonar * 0.9} />
+      <path d="M360 214 V556" stroke={C.green} strokeWidth="3" strokeDasharray="8 10" opacity={sonar * 0.85} />
 
       {/* penggaris jarak */}
-      <g>
-        <path d="M600 214 V520" stroke={C.faint} strokeWidth="2.5" />
-        <path d="M588 214 h24 M588 520 h24" stroke={C.faint} strokeWidth="2.5" />
-        <g transform="translate(624 366)">
-          <rect x={0} y={-28} width={104} height={56} rx={12} fill={C.white} stroke={C.line} />
-          <text x={52} y={-2} textAnchor="middle" fontSize="24" fontWeight="800" fill={C.ink} fontFamily={FONT}>
-            {Math.round(dist)} cm
-          </text>
-          <text x={52} y={18} textAnchor="middle" fontSize="12" fontWeight="700" fill={C.sub} fontFamily={FONT}>
-            jarak terukur
-          </text>
-        </g>
+      <path d="M600 214 V520" stroke={C.faint} strokeWidth="2.5" />
+      <path d="M588 214 h24 M588 520 h24" stroke={C.faint} strokeWidth="2.5" />
+      <path d={`M600 ${surface} h-14`} stroke={C.faint} strokeWidth="2.5" />
+      <g transform="translate(622 300)">
+        <rect x={0} y={-28} width={104} height={56} rx={12} fill={C.white} stroke={C.line} />
+        <text x={52} y={-2} textAnchor="middle" fontSize="23" fontWeight="800" fill={C.ink} fontFamily={FONT}>{Math.round(dist)} cm</text>
+        <text x={52} y={18} textAnchor="middle" fontSize="11" fontWeight="700" fill={C.sub} fontFamily={FONT}>jarak terukur</text>
       </g>
 
-      {/* label dalam tutup */}
-      <g transform="translate(86 176)">
-        <rect x={0} y={-24} width={150} height={30} rx={9} fill="rgba(255,255,255,0.94)" stroke={C.line} />
+      <g transform="translate(50 168)">
+        <rect x={0} y={-24} width={150} height={30} rx={9} fill="rgba(255,255,255,0.95)" stroke={C.line} />
         <text x={12} y={-3} fontSize="15" fontWeight="800" fill={C.ink} fontFamily={FONT}>Sensor jarak</text>
       </g>
-      <path d="M236 168 h-70" stroke={C.faint} strokeWidth="2" strokeDasharray="5 6" />
+      <path d="M200 168 h-52" stroke={C.faint} strokeWidth="2" strokeDasharray="5 6" />
 
       <g transform="translate(520 118)">
-        <rect x={0} y={-22} width={168} height={34} rx={10} fill="rgba(255,255,255,0.94)" stroke={C.line} />
+        <rect x={0} y={-22} width={168} height={34} rx={10} fill="rgba(255,255,255,0.95)" stroke={C.line} />
         <text x={12} y={0} fontSize="15" fontWeight="800" fill={C.ink} fontFamily={FONT}>Modul di dalam tutup</text>
       </g>
-      <path d="M520 128 L402 186" stroke={C.faint} strokeWidth="2" strokeDasharray="5 6" />
+      <path d="M520 128 L402 178" stroke={C.faint} strokeWidth="2" strokeDasharray="5 6" />
     </svg>
   );
 };
@@ -183,7 +164,7 @@ export const Device = ({scene}) => {
                   borderRadius: 16,
                   background: isHi ? C.greenSoft : C.white,
                   border: `1.5px solid ${isHi ? C.green : C.line}`,
-                  opacity: Math.max(0.12, on),
+                  opacity: Math.max(0.34, on),
                   transform: `translateX(${(1 - on) * 18}px)`,
                 }}
               >

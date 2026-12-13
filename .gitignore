@@ -1,3 +1,5 @@
 node_modules/
 out/
+stills/
+.pratinjau/
 public/music/pad.wav

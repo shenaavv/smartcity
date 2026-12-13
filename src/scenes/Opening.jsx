@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {C, FONT, BINS} from '../theme.js';
 import {CL, prog, pop, pulse, lerp, clamp01} from '../anim.js';
-import {Logo, Headline, Body, PartChip, Gauge} from '../ui/Kit.jsx';
+import {Logo, Headline, Body, PartChip} from '../ui/Kit.jsx';
 import {Icon} from '../ui/Icon.jsx';
 
 const Word = ({children, delay, frame, color = C.ink, size = 84}) => {
@@ -213,9 +213,9 @@ export const Opening = ({scene}) => {
           </g>
         </svg>
 
-        <BinTower bin={BINS[0]} x={300} y={188} appear={prog(f, 34, 20)} fill={fillA} scale={1.02} selected={prog(f, c[3].from, 16) > 0.5} />
-        <BinTower bin={BINS[1]} x={452} y={252} appear={prog(f, 42, 20)} fill={fillB} scale={0.9} />
-        <BinTower bin={BINS[2]} x={214} y={336} appear={prog(f, 50, 20)} fill={fillC} scale={0.8} />
+        <BinTower bin={BINS[0]} x={286} y={254} appear={prog(f, 34, 20)} fill={fillA} scale={1.02} selected={prog(f, c[3].from, 16) > 0.5} />
+        <BinTower bin={BINS[1]} x={430} y={300} appear={prog(f, 42, 20)} fill={fillB} scale={0.9} />
+        <BinTower bin={BINS[2]} x={540} y={344} appear={prog(f, 50, 20)} fill={fillC} scale={0.78} />
 
         <div style={{position: 'absolute', left: 18, top: 18, display: 'flex', alignItems: 'center', gap: 8, padding: '7px 12px', borderRadius: 999, background: 'rgba(15,23,42,0.86)', color: C.white, fontSize: 16, fontWeight: 700}}>
           <span style={{width: 7, height: 7, borderRadius: 999, background: '#4ADE80'}} />
@@ -229,7 +229,10 @@ export const Opening = ({scene}) => {
             <div style={{fontSize: 17, fontWeight: 800, color: C.ink}}>3 unit prototipe tempat sampah</div>
             <div style={{fontSize: 14, color: C.sub, fontWeight: 600}}>Telemetri tiap 5 menit lewat LoRaWAN ke ThingsBoard</div>
           </div>
-          <Gauge value={85} width={64} height={7} soft={C.line} />
+          <div style={{display: 'flex', alignItems: 'center', gap: 6, padding: '5px 10px', borderRadius: 999, background: C.greenSoft, color: C.greenDeep, fontSize: 14, fontWeight: 800}}>
+            <span style={{width: 7, height: 7, borderRadius: 999, background: C.green}} />
+            aktif
+          </div>
         </div>
       </div>
     </AbsoluteFill>

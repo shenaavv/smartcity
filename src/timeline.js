@@ -3,6 +3,9 @@
 // audio, dan animasi selalu memakai angka yang sama.
 
 export const FPS = 30;
+// Laju narasi. Suara panduan sedikit dipercepat supaya durasi mendekati 7 menit
+// dan tempo terdengar seperti narator, bukan pembaca dokumen.
+export const NARRATION_RATE = 1.3;
 export const SUB_HOLD = 6; // frame tambahan subtitle setelah kalimat selesai
 const LEAD = 0.7; // detik sebelum kalimat pertama sebuah adegan
 const GAP = 0.45; // jeda antarkalimat
