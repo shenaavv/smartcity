@@ -66,7 +66,7 @@ export const Problem = ({scene, footage}) => {
 
       {/* ilustrasi di kanan */}
       <div style={{position: 'absolute', right: 96, top: 132, width: 760, height: 780}}>
-        <div style={{position: 'absolute', inset: 0, borderRadius: 32, background: 'rgba(255,255,255,0.55)', border: `1px solid ${C.line}`, overflow: 'hidden'}}>
+        <div style={{position: 'absolute', inset: 0, borderRadius: 32, background: 'rgba(255,255,255,0.55)', border: `1px solid ${C.line}`, overflow: 'hidden', opacity: clip ? 0 : 1}}>
           <svg width="760" height="780" viewBox="0 0 760 780">
             <defs>
               <linearGradient id="pb-sky" x1="0" y1="0" x2="0" y2="1">

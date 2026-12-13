@@ -144,7 +144,7 @@ export const Device = ({scene, footage}) => {
             <div style={{fontSize: 14, color: C.sub, fontWeight: 600}}>{clip ? 'Komponen dirangkai pada PCB' : 'Sensor dipasang menghadap ke bawah'}</div>
           </div>
         </div>
-        <div style={{position: 'absolute', left: 20, top: 92, transform: 'scale(0.74)', transformOrigin: 'top left'}}>
+        <div style={{position: 'absolute', left: 20, top: 92, transform: 'scale(0.74)', transformOrigin: 'top left', opacity: clip ? 0 : 1}}>
           <LidCutaway f={f} c={c} fill={fill} sonar={Math.min(1, sonar)} hi={active} />
         </div>
         {clip ? <FootageFrame src={clip} style={{left: 16, top: 84, width: 748, height: 430}} radius={20} label="Rekaman ilustrasi" sub="Perakitan komponen elektronik · cuplikan stok" credit={CREDITS.device} /> : null}
