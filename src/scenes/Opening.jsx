@@ -88,6 +88,7 @@ export const Opening = ({scene, footage}) => {
   const f = useCurrentFrame();
   const c = scene.cues;
   const clip = footageSrc(footage, 'opening');
+  const isPhoto = !!clip && /\.(jpe?g|png)$/i.test(clip);
   const titleIn = prog(f, 4, 22);
   const sceneIn = prog(f, 26, 26);
   const wave = pulse(f, c[3].from, 34);
@@ -240,9 +241,9 @@ export const Opening = ({scene, footage}) => {
         <FootageFrame
           src={clip}
           style={{right: 118, top: 194, width: 720, height: 600}}
-          label="Rekaman ilustrasi"
-          sub="Sampah dibuang ke tempat sampah umum"
-          credit={CREDITS.opening}
+          label={isPhoto ? 'Foto lokasi' : 'Rekaman ilustrasi'}
+          sub={isPhoto ? 'Papan InfinITS Tekno Sains Park' : 'Sampah dibuang ke tempat sampah umum'}
+          credit={isPhoto ? 'Foto: tim Kelompok 11' : CREDITS.opening}
         />
       ) : null}
     </AbsoluteFill>

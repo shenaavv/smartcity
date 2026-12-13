@@ -271,7 +271,7 @@ async function main() {
   // Rekaman nyata (opsional): taruh di public/footage/<nama>.mp4
   // opening, problem, site, device. Kalau ada, adegan memakai rekaman itu.
   const footageDir = p('public', 'footage');
-  for (const key of ['opening', 'problem', 'site', 'device']) {
+  for (const key of ['opening', 'problem', 'site', 'site2']) {
     for (const ext of ['.mp4', '.webm', '.mov', '.jpg', '.jpeg', '.png']) {
       const rel = `footage/${key}${ext}`;
       if (fs.existsSync(p('public', rel))) {

@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {C, FONT, BINS} from '../theme.js';
 import {prog, pulse} from '../anim.js';
 import {PartChip, Headline, Body, Card} from '../ui/Kit.jsx';
@@ -17,6 +17,8 @@ export const Site = ({scene, footage}) => {
   const f = useCurrentFrame();
   const c = scene.cues;
   const clip = null;
+  const photo = footageSrc(footage, 'site');
+  const photo2 = footageSrc(footage, 'site2');
   const mapIn = prog(f, 0, 24);
   const pinsOn = prog(f, c[0].from + 16, 20);
   const noteOn = prog(f, c[1].from, 18);
@@ -79,17 +81,47 @@ export const Site = ({scene, footage}) => {
       </div>
 
       <Card pad={0} style={{position: 'absolute', right: 110, top: 148, width: 860, height: 736, overflow: 'hidden', opacity: mapIn, transform: `translateY(${(1 - mapIn) * 20}px)`}}>
-        <div style={{position: 'absolute', inset: 0, overflow: 'hidden'}}>
-          <ParkMap width={860} pins={[
-            {id: 'A', x: 404, y: 470, fill: 85},
-            {id: 'B', x: 572, y: 508, fill: 62},
-            {id: 'C', x: 470, y: 606, fill: 24},
-          ]} selected={null} />
-        </div>
-        <div style={{position: 'absolute', left: 16, top: 16, display: 'flex', alignItems: 'center', gap: 9, padding: '8px 14px', borderRadius: 999, background: 'rgba(15,23,42,0.9)', border: '1px solid rgba(255,255,255,0.18)', color: C.white, fontSize: 16, fontWeight: 700}}>
-          <span style={{width: 7, height: 7, borderRadius: 999, background: '#4ADE80'}} />
-          Denah kawasan InfinITS Tekno Sains Park
-        </div>
+        {photo ? (
+          <div style={{position: 'absolute', inset: 0, overflow: 'hidden'}}>
+            <Img src={staticFile(photo)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+            <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg,rgba(15,23,42,0.34) 0%,rgba(15,23,42,0) 26%,rgba(15,23,42,0.42) 100%)'}} />
+            {[
+              {id: 'A', l: 24, t: 46, fill: 85},
+              {id: 'B', l: 58, t: 56, fill: 62},
+              {id: 'C', l: 40, t: 72, fill: 24},
+            ].map((p) => {
+              const col = p.fill >= 80 ? C.red : p.fill >= 55 ? C.amber : '#3FB77B';
+              return (
+                <div key={p.id} style={{position: 'absolute', left: `${p.l}%`, top: `${p.t}%`, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, opacity: pinsOn}}>
+                  <div style={{padding: '5px 10px', borderRadius: 999, background: 'rgba(255,255,255,0.95)', border: `2px solid ${col}`, fontSize: 16, fontWeight: 800, color: C.ink, whiteSpace: 'nowrap'}}>{p.id} · {p.fill}%</div>
+                  <div style={{width: 16, height: 16, borderRadius: 999, background: col, border: `3px solid ${C.white}`, boxShadow: '0 6px 12px rgba(15,23,42,0.5)'}} />
+                </div>
+              );
+            })}
+            <div style={{position: 'absolute', left: 16, top: 16, display: 'flex', alignItems: 'center', gap: 9, padding: '8px 14px', borderRadius: 999, background: 'rgba(15,23,42,0.88)', border: '1px solid rgba(255,255,255,0.18)', color: C.white, fontSize: 16, fontWeight: 700}}>
+              <span style={{width: 7, height: 7, borderRadius: 999, background: '#4ADE80'}} />
+              InfinITS Tekno Sains Park
+            </div>
+            {photo2 ? (
+              <div style={{position: 'absolute', right: 16, top: 16, width: 230, height: 160, borderRadius: 14, overflow: 'hidden', border: '3px solid rgba(255,255,255,0.92)', boxShadow: '0 18px 30px -18px rgba(15,23,42,0.8)'}}>
+                <Img src={staticFile(photo2)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+                <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, padding: '3px 7px', background: 'rgba(15,23,42,0.7)', color: C.white, fontSize: 11, fontWeight: 700}}>Danau InfinITS</div>
+              </div>
+            ) : null}
+          </div>
+        ) : (
+          <div style={{position: 'absolute', inset: 0, overflow: 'hidden'}}>
+            <ParkMap width={860} pins={[
+              {id: 'A', x: 404, y: 470, fill: 85},
+              {id: 'B', x: 572, y: 508, fill: 62},
+              {id: 'C', x: 470, y: 606, fill: 24},
+            ]} selected={null} />
+            <div style={{position: 'absolute', left: 16, top: 16, display: 'flex', alignItems: 'center', gap: 9, padding: '8px 14px', borderRadius: 999, background: 'rgba(15,23,42,0.9)', border: '1px solid rgba(255,255,255,0.18)', color: C.white, fontSize: 16, fontWeight: 700}}>
+              <span style={{width: 7, height: 7, borderRadius: 999, background: '#4ADE80'}} />
+              Denah kawasan InfinITS Tekno Sains Park
+            </div>
+          </div>
+        )}
         <div style={{position: 'absolute', left: 16, right: 16, bottom: 16, display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', borderRadius: 16, background: 'rgba(255,255,255,0.96)', border: `1px solid ${C.line}`}}>
           <Icon name="Info" size={18} color={C.amberInk} />
           <div style={{fontSize: 16, fontWeight: 700, color: C.muted, lineHeight: 1.4}}>

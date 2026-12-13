@@ -33,29 +33,32 @@ tanda `Rencana penempatan simulasi: Danau Infinits ITS`.
 
 ## Rekaman nyata
 
-Adegan yang memakai rekaman nyata: pembuka dan permasalahan. Alat, aplikasi,
-arsitektur, dan simulasi alur kerja tetap animasi. Lokasi simulasi memakai peta
-ilustrasi Infinits Park ITS, bukan rekaman stok tempat lain.
+Adegan yang memakai rekaman nyata: pembuka, permasalahan, dan lokasi. Alat, aplikasi,
+arsitektur, dan simulasi alur kerja tetap animasi.
 
-Klip yang sekarang ada di `public/footage/` adalah cuplikan stok Pexels yang bebas dipakai,
-dengan kredit kecil di sudut kanan bawah dan daftar referensi di akhir video:
+**Foto tim (paling disarankan).** Taruh foto milik tim di `public/footage/` dengan nama:
 
 | Berkas | Dipakai di | Isi |
 |---|---|---|
-| `public/footage/opening.mp4` | Pembuka | Warga membuang kantong sampah ke tempat sampah — Pexels, Oleh Sokolovsky |
-| `public/footage/problem.mp4` | Permasalahan | Tumpukan sampah di tepi jalan — Pexels, Luis Adolfo Burgos |
+| `public/footage/opening.jpg` | Pembuka | Foto papan "InfinITS Park / ITS TEKNO SAINS" |
+| `public/footage/site.jpg` | Lokasi simulasi | Foto danau InfinITS, dipakai sebagai latar peta titik A, B, C |
+| `public/footage/site2.jpg` | Lokasi simulasi | Foto rangka kuning-biru di tepi danau (gambar kecil) |
 
-**Ganti dengan rekaman tim sendiri:** timpa berkas di atas dengan rekaman lokasi asli
-(Infinits Park ITS dan tempat sampahnya). Format `.mp4` (H.264) atau foto `.jpg` / `.png`.
-Kalau berkasnya belum ada, adegan memakai ilustrasi, jadi render tetap berjalan.
+Foto ini menggantikan ilustrasi denah. Kalau belum ada, adegan memakai denah ilustrasi
+yang mengikuti tata letak kawasan, jadi render tetap berjalan. Format `.jpg` atau `.png`.
 
-Untuk menambahkan atau menimpa berkas, di aplikasi ini buka Files, tekan +, lalu pilih
-berkas dari aplikasi Files. Setelah itu minta render ulang. Kalau memakai rekaman sendiri,
-ubah juga teks kredit di `src/ui/Footage.jsx` dan daftar di `src/scenes/Closing.jsx`.
+**Klip stok untuk permasalahan.** `public/footage/problem.mp4` (tumpukan sampah di tepi
+jalan, Pexels — Luis Adolfo Burgos) dan `public/footage/opening.mp4` (warga membuang
+sampah, Pexels — Oleh Sokolovsky) dipakai bila foto tim belum ada, dengan kredit kecil di
+sudut kanan bawah dan daftar referensi di akhir video.
+
+Untuk menambahkan berkas, di aplikasi ini buka Files, tekan +, lalu pilih berkas dari
+aplikasi Files, dan beri nama sesuai tabel di atas. Setelah itu minta render ulang. Kalau
+memakai rekaman sendiri, ubah teks kredit di `src/ui/Footage.jsx` dan daftar di
+`src/scenes/Closing.jsx`.
 
 Lokasi: **InfinITS Tekno Sains Park** (Jl. Arief Rahman Hakim, Keputih, Sukolilo, Surabaya),
-ditandai sebagai rencana penempatan simulasi. Peta pada video adalah ilustrasi denah
-kawasan, bukan tangkapan layar Google Maps.
+ditandai sebagai rencana penempatan simulasi.
 
 ## Cara render
 
