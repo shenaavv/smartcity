@@ -92,6 +92,7 @@ export const Arch = ({scene}) => {
       {LAYERS.map((l, i) => {
         const t = prog(f, 8 + i * 8, 22);
         const isHi = active === l.id;
+        const hotCard = l.id === 'platform' && rule > 0.35;
         return (
           <div
             key={l.id}
@@ -134,7 +135,7 @@ export const Arch = ({scene}) => {
                 );
               })}
               {l.id === 'platform' ? (
-                <div style={{alignSelf: 'flex-start', marginTop: 2, padding: '5px 9px', borderRadius: 9, background: hot ? C.redSoft : '#F1F5F1', border: `1px solid ${hot ? C.red : C.line}`, fontSize: 13, fontWeight: 800, color: hot ? '#B91C1C' : C.sub}}>
+                <div style={{alignSelf: 'flex-start', marginTop: 2, padding: '5px 9px', borderRadius: 9, background: hotCard ? C.redSoft : '#F1F5F1', border: `1px solid ${hotCard ? C.red : C.line}`, fontSize: 13, fontWeight: 800, color: hotCard ? '#B91C1C' : C.sub}}>
                   ≥ 80% → peringatan
                 </div>
               ) : null}

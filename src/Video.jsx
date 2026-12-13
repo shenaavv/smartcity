@@ -7,6 +7,13 @@ import {C, FONT} from './theme.js';
 import {CL} from './anim.js';
 import {NARRATION_RATE} from './timeline.js';
 
+const Music = ({music, durationInFrames}) => {
+  const f = useCurrentFrame();
+  const fadeIn = interpolate(f, [0, 45], [0, 0.12], CL);
+  const fadeOut = interpolate(f, [durationInFrames - 110, durationInFrames - 15], [0.12, 0], CL);
+  return <Html5Audio src={staticFile(music.src)} volume={Math.min(fadeIn, fadeOut)} loop />;
+};
+
 const META = Object.fromEntries(SCENES.map((s) => [s.id, s]));
 
 const SceneFrame = ({scene, meta, children}) => {
@@ -37,6 +44,6 @@ export const Video = ({timeline, music}) => (
       );
     })}
     <Subtitles timeline={timeline} />
-    {music ? <Html5Audio src={staticFile(music.src)} volume={0.12} loop /> : null}
+    {music ? <Music music={music} durationInFrames={timeline.durationInFrames} /> : null}
   </AbsoluteFill>
 );

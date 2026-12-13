@@ -70,9 +70,10 @@ jobs:
       - name: Terbitkan rilis dengan video
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: video-final
+          tag_name: video-${{ github.run_number }}
           name: SmartWaste video final
-          body: Video demonstrasi SmartWaste, Kelompok 34, GEMASTIK Smart City. Subtitle bahasa Indonesia tertanam, berkas SRT disertakan.
+          make_latest: true
+          body: Video demonstrasi SmartWaste, GEMASTIK Smart City Kelompok 34. Subtitle bahasa Indonesia tertanam, berkas SRT dan naskah disertakan. Rencana penempatan simulasi: Danau Infinits ITS.
           files: |
             out/SmartWaste-final.mp4
             subtitles/SmartWaste.srt

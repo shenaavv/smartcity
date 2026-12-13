@@ -21,9 +21,10 @@ export const Sensing = ({scene}) => {
   const formulaOn = prog(f, c[3].from, 22);
   const intervalOn = prog(f, c[4].from, 18);
 
-  const binTop = 250;
-  const binH = 480;
-  const fillH = (binH * fillPct) / 100;
+  const bodyTop = 60;
+  const bodyBottom = 480;
+  const fillH = (420 * fillPct) / 100;
+  const surface = bodyBottom - fillH;
 
   return (
     <AbsoluteFill style={{background: `linear-gradient(190deg,#0E1F17 0%,#13291E 46%,#0B1A12 100%)`, fontFamily: FONT, color: C.white}}>
@@ -68,8 +69,8 @@ export const Sensing = ({scene}) => {
           {/* badan */}
           <path d="M250 60 h200 l-16 400 a22 22 0 0 1 -22 20 H288 a22 22 0 0 1 -22 -20 Z" fill="url(#s-bin)" stroke="rgba(255,255,255,0.28)" strokeWidth="3" />
           <g clipPath="url(#s-clip)">
-            <rect x={240} y={binTop + binH - fillH} width={220} height={fillH + 60} fill="url(#s-trash)" />
-            <path d={`M240 ${binTop + binH - fillH} q110 -14 220 0`} fill="none" stroke="#8F7743" strokeWidth="3" />
+            <rect x={240} y={surface} width={220} height={480 - surface + 20} fill="url(#s-trash)" />
+            <path d={`M240 ${surface} q110 -14 220 0`} fill="none" stroke="#8F7743" strokeWidth="3" />
           </g>
 
           {/* tutup & sensor */}
@@ -93,12 +94,13 @@ export const Sensing = ({scene}) => {
               opacity={clamp01(waves - k * 0.16)}
             />
           ))}
-          <path d="M350 66 V500" stroke="rgba(102,227,154,0.7)" strokeWidth={2.5} strokeDasharray="7 9" />
+          <path d="M350 66 V470" stroke="rgba(102,227,154,0.7)" strokeWidth={2.5} strokeDasharray="7 9" />
 
           {/* garis ukur */}
           <g>
-            <path d="M560 78 V432" stroke="rgba(255,255,255,0.4)" strokeWidth="2" />
-            <path d="M548 78 h24 M548 432 h24" stroke="rgba(255,255,255,0.4)" strokeWidth="2" />
+            <path d="M560 78 V440" stroke="rgba(255,255,255,0.4)" strokeWidth="2" />
+            <path d="M548 78 h24 M548 440 h24" stroke="rgba(255,255,255,0.4)" strokeWidth="2" />
+            <path d={`M560 ${surface} h-16`} stroke="rgba(255,255,255,0.55)" strokeWidth="2" />
             <g transform="translate(576 250)">
               <rect x={0} y={-40} width={112} height={64} rx={12} fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.24)" />
               <text x={56} y={-10} textAnchor="middle" fontSize="26" fontWeight="800" fill={C.white} fontFamily={FONT}>{Math.round(dist)} cm</text>
@@ -107,8 +109,8 @@ export const Sensing = ({scene}) => {
           </g>
 
           {/* penanda permukaan */}
-          <path d={`M240 ${binTop + binH - fillH} H600`} stroke="rgba(255,255,255,0.5)" strokeWidth="2" strokeDasharray="6 8" />
-          <text x={612} y={binTop + binH - fillH + 6} fontSize="14" fontWeight="700" fill="rgba(255,255,255,0.7)" fontFamily={FONT}>permukaan</text>
+          <path d={`M240 ${surface} H600`} stroke="rgba(255,255,255,0.5)" strokeWidth="2" strokeDasharray="6 8" />
+          <text x={612} y={surface + 6} fontSize="14" fontWeight="700" fill="rgba(255,255,255,0.7)" fontFamily={FONT}>permukaan</text>
         </svg>
       </div>
 
