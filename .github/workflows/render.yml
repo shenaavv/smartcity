@@ -76,7 +76,7 @@ jobs:
           body: |
             Video demonstrasi SmartWaste, GEMASTIK Smart City Kelompok 11.
             Subtitle bahasa Indonesia tertanam, berkas SRT dan naskah disertakan.
-            Rencana penempatan simulasi: Danau Infinits ITS.
+            Rencana penempatan simulasi: InfinITS Tekno Sains Park, ITS.
           files: |
             out/SmartWaste-final.mp4
             subtitles/SmartWaste.srt
