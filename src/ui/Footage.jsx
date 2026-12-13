@@ -1,18 +1,21 @@
 import React from 'react';
-import {AbsoluteFill, OffthreadVideo, staticFile} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, staticFile} from 'remotion';
 
 // Rekaman nyata dipakai bila berkasnya ada di public/footage/.
 // Kalau belum ada, adegan kembali memakai ilustrasi, jadi render tetap jalan.
-export const Footage = ({src, startFrom = 0, muted = true, style}) => (
-  <AbsoluteFill style={{overflow: 'hidden', ...style}}>
-    <OffthreadVideo
-      src={staticFile(src)}
-      muted={muted}
-      startFrom={startFrom}
-      style={{width: '100%', height: '100%', objectFit: 'cover'}}
-    />
-  </AbsoluteFill>
-);
+// Berkas video diputar, berkas gambar (jpg/png) ditampilkan diam.
+export const Footage = ({src, startFrom = 0, muted = true, style}) => {
+  const isImage = /\.(jpe?g|png)$/i.test(src);
+  return (
+    <AbsoluteFill style={{overflow: 'hidden', ...style}}>
+      {isImage ? (
+        <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      ) : (
+        <OffthreadVideo src={staticFile(src)} muted={muted} startFrom={startFrom} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      )}
+    </AbsoluteFill>
+  );
+};
 
 export const footageSrc = (footage, key) => (footage && footage[key] ? footage[key] : null);
 

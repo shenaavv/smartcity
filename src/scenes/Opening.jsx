@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {C, FONT, BINS} from '../theme.js';
 import {CL, prog, pop, pulse, lerp, clamp01} from '../anim.js';
-import {Logo, Headline, Body, PartChip} from '../ui/Kit.jsx';
+import {Logo, Headline, Body, PartChip, Bin} from '../ui/Kit.jsx';
 import {Footage, FootageFrame, footageSrc} from '../ui/Footage.jsx';
 import {Icon} from '../ui/Icon.jsx';
 
@@ -28,9 +28,7 @@ const Word = ({children, delay, frame, color = C.ink, size = 84}) => {
 
 const BinTower = ({bin, x, y, appear, fill, scale = 1, selected}) => {
   const t = prog(clamp01(appear), 0, 22);
-  const h = 210 * scale;
-  const w = 116 * scale;
-  const fillH = (h * 0.62 * fill) / 100;
+  const w = 104 * scale;
   return (
     <div
       style={{
@@ -39,58 +37,37 @@ const BinTower = ({bin, x, y, appear, fill, scale = 1, selected}) => {
         top: y,
         opacity: t,
         transform: `translateY(${(1 - t) * 24}px) scale(${0.94 + t * 0.06})`,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
       }}
     >
+      <Bin fill={fill} width={w} accent={fill >= 80 ? '#F87171' : fill >= 55 ? '#FBBF24' : '#4ADE80'} sensor wave={0.7} />
       <div
         style={{
-          position: 'relative',
-          width: w,
-          height: h,
-          borderRadius: `${w * 0.16}px ${w * 0.16}px ${w * 0.1}px ${w * 0.1}px`,
-          background: C.white,
-          border: `3px solid ${C.ink}`,
-          overflow: 'hidden',
-          boxShadow: '0 26px 40px -30px rgba(15,23,42,0.85)',
-        }}
-      >
-        <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: `${fill * 0.62}%`, background: bin.fill >= 80 ? '#F87171' : bin.fill >= 55 ? '#FBBF24' : '#4ADE80', opacity: 0.92}} />
-        <div style={{position: 'absolute', left: 0, right: 0, bottom: `${fill * 0.62}%`, height: 3, background: 'rgba(15,23,42,0.22)'}} />
-        <div style={{position: 'absolute', left: '18%', right: '18%', top: 8, height: 8, borderRadius: 99, background: C.ink}} />
-      </div>
-      <div style={{width: w, height: 10, borderRadius: 99, background: 'rgba(15,23,42,0.14)', marginTop: 6, filter: 'blur(1px)'}} />
-      <div
-        style={{
-          marginTop: 8,
+          marginTop: 10,
           display: 'flex',
           alignItems: 'center',
           gap: 6,
-          justifyContent: 'center',
+          padding: '4px 9px',
+          borderRadius: 999,
+          background: C.white,
+          border: `1px solid ${C.line}`,
+          boxShadow: '0 10px 18px -14px rgba(15,23,42,0.7)',
         }}
       >
-        <span style={{fontSize: 17 * scale, fontWeight: 800, color: C.ink}}>{bin.id}</span>
-        <span
-          style={{
-            padding: '2px 7px',
-            borderRadius: 99,
-            background: C.white,
-            border: `1px solid ${C.line}`,
-            fontSize: 13 * scale,
-            fontWeight: 800,
-            color: bin.fill >= 80 ? '#B91C1C' : bin.fill >= 55 ? C.amberInk : C.greenDark,
-          }}
-        >
-          {Math.round(bin.fill)}%
-        </span>
+        <span style={{fontSize: 15 * scale, fontWeight: 800, color: C.ink}}>{bin.id}</span>
+        <span style={{fontSize: 13 * scale, fontWeight: 800, color: bin.fill >= 80 ? '#B91C1C' : bin.fill >= 55 ? C.amberInk : C.greenDark}}>{Math.round(fill)}%</span>
       </div>
       {selected ? (
         <div
           style={{
             position: 'absolute',
             left: '50%',
-            top: -34,
+            top: -26,
             transform: 'translateX(-50%)',
-            width: 30,
-            height: 30,
+            width: 26,
+            height: 26,
             borderRadius: 99,
             background: C.green,
             border: `3px solid ${C.white}`,
@@ -100,7 +77,7 @@ const BinTower = ({bin, x, y, appear, fill, scale = 1, selected}) => {
             boxShadow: '0 8px 16px -8px rgba(22,163,74,0.9)',
           }}
         >
-          <Icon name="Check" size={15} color={C.white} />
+          <Icon name="Check" size={13} color={C.white} />
         </div>
       ) : null}
     </div>

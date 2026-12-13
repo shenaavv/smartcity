@@ -43,10 +43,10 @@ Simpan berkas rekaman ke folder `public/footage/` dengan nama berikut:
 | `public/footage/site.mp4` | Lokasi simulasi | Pandangan danau dan tiga titik penempatan |
 | `public/footage/device.mp4` | Alat | Unit sensor pada tutup tempat sampah, saat dirakit atau diuji |
 
-Format `.mp4` (H.264). Kalau berkas belum ada, adegan memakai ilustrasi, jadi render
-tetap berjalan. Begitu berkasnya ada, `npm run prepare` mencatatnya dan video otomatis
-memakai rekaman tersebut. Aplikasi, cara alat bekerja, arsitektur, dan simulasi alur kerja
-tetap berupa animasi.
+Format `.mp4` (H.264) atau foto `.jpg` / `.png`. Kalau berkas belum ada, adegan memakai
+ilustrasi, jadi render tetap berjalan. Begitu berkasnya ada, `npm run prepare` mencatatnya
+dan video otomatis memakai rekaman tersebut. Aplikasi, cara alat bekerja, arsitektur, dan
+simulasi alur kerja tetap berupa animasi.
 
 Untuk menambahkan berkas, di aplikasi ini buka Files, tekan +, lalu pilih berkas dari
 aplikasi Files. Setelah itu minta render ulang.

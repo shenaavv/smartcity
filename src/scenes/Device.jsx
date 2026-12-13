@@ -36,6 +36,7 @@ const LidCutaway = ({f, c, fill, sonar, hi}) => {
 
       {/* tutup */}
       <rect x={190} y={162} width={340} height={50} rx={15} fill={C.ink} />
+      <rect x={182} y={200} width={356} height={12} rx={6} fill="#2A3B33" />
       <rect x={266} y={136} width={188} height={32} rx={11} fill={C.ink} />
       <rect x={206} y={176} width={308} height={10} rx={5} fill="rgba(255,255,255,0.18)" />
 
@@ -79,6 +80,12 @@ const LidCutaway = ({f, c, fill, sonar, hi}) => {
         <text x={52} y={-2} textAnchor="middle" fontSize="23" fontWeight="800" fill={C.ink} fontFamily={FONT}>{Math.round(dist)} cm</text>
         <text x={52} y={18} textAnchor="middle" fontSize="11" fontWeight="700" fill={C.sub} fontFamily={FONT}>jarak terukur</text>
       </g>
+
+      <g transform={`translate(126 ${surface - 20})`}>
+        <rect x={0} y={-16} width={84} height={32} rx={9} fill={fill >= 80 ? C.redSoft : C.greenSoft} stroke={fill >= 80 ? C.red : C.green} />
+        <text x={42} y={6} textAnchor="middle" fontSize="16" fontWeight="800" fill={fill >= 80 ? '#B91C1C' : C.greenDeep} fontFamily={FONT}>{Math.round(fill)}% isi</text>
+      </g>
+      <path d={`M210 ${surface - 4} h-16`} stroke={C.greenDark} strokeWidth="2" strokeDasharray="4 5" />
 
       <g transform="translate(50 168)">
         <rect x={0} y={-24} width={150} height={30} rx={9} fill="rgba(255,255,255,0.95)" stroke={C.line} />
@@ -167,8 +174,7 @@ export const Device = ({scene, footage}) => {
                   borderRadius: 16,
                   background: isHi ? C.greenSoft : C.white,
                   border: `1.5px solid ${isHi ? C.green : C.line}`,
-                  opacity: Math.max(0.34, on),
-                  transform: `translateX(${(1 - on) * 18}px)`,
+                  transform: `translateX(${(1 - on) * 14}px)`,
                 }}
               >
                 <div style={{fontSize: 15, fontWeight: 800, color: isHi ? C.greenDark : C.faint, width: 24}}>{r.no}</div>
