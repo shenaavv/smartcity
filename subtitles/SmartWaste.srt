@@ -63,390 +63,390 @@ dan warga belum punya saluran untuk melapor atau belajar memilah.
 SmartWaste menghubungkan data tempat sampah dengan orang yang menanganinya.
 
 17
-00:01:04,633 --> 00:01:05,700
+00:01:04,633 --> 00:01:05,800
 Untuk prototipe,
 
 18
-00:01:05,700 --> 00:01:08,467
+00:01:05,800 --> 00:01:08,833
 simulasi kami rencanakan pada tiga tempat
 
 19
-00:01:08,467 --> 00:01:11,133
+00:01:08,833 --> 00:01:11,767
 sampah di InfinITS Tekno Sains Park ITS.
 
 20
-00:01:18,567 --> 00:01:23,267
+00:01:19,833 --> 00:01:24,533
 Titik ini adalah rencana penempatan, bukan pemasangan yang sudah berjalan.
 
 21
-00:01:18,300 --> 00:01:23,100
+00:01:18,900 --> 00:01:23,700
 Setiap tempat sampah dipasangi satu unit alat SmartWaste di bagian tutupnya.
 
 22
-00:01:28,767 --> 00:01:33,933
+00:01:29,367 --> 00:01:34,533
 Sensor ultrasonik A02YYUW yang tahan air dipasang menghadap ke bawah,
 
 23
-00:01:33,933 --> 00:01:36,533
+00:01:34,533 --> 00:01:37,133
 mengukur jarak ke permukaan sampah.
 
 24
-00:01:45,167 --> 00:01:48,367
+00:01:45,767 --> 00:01:48,967
 ESP32 DevKit V1 adalah otak rangkaian:
 
 25
-00:01:48,367 --> 00:01:52,167
+00:01:48,967 --> 00:01:52,767
 membaca sensor dan menghitung persentase isi.
 
 26
-00:02:00,100 --> 00:02:05,133
+00:02:00,700 --> 00:02:05,733
 Daya berasal dari baterai Li-ion 18650 dengan modul pengisi daya,
 
 27
-00:02:05,133 --> 00:02:08,300
+00:02:05,733 --> 00:02:08,900
 dan buck converter menstabilkan tegangan.
 
 28
-00:02:17,433 --> 00:02:22,300
+00:02:18,033 --> 00:02:22,900
 Untuk pengiriman data, Wi-Fi kami ganti dengan LoRaWAN melalui modul LoRa:
 
 29
-00:02:22,300 --> 00:02:25,433
+00:02:22,900 --> 00:02:26,033
 jangkauannya lebih jauh dan dayanya lebih hemat.
 
 30
-00:02:34,367 --> 00:02:39,200
+00:02:34,967 --> 00:02:39,800
 Semua komponen dirangkai pada PCB dan dilindungi casing tahan air.
 
 31
-00:02:02,767 --> 00:02:05,933
+00:02:03,367 --> 00:02:06,533
 Begini cara alat membaca isi tempat sampah.
 
 32
-00:02:10,033 --> 00:02:13,233
+00:02:10,633 --> 00:02:13,833
 Sensor memancarkan gelombang ultrasonik ke bawah,
 
 33
-00:02:13,233 --> 00:02:16,767
+00:02:13,833 --> 00:02:17,367
 lalu menghitung waktu pantulnya dari permukaan sampah.
 
 34
-00:02:24,367 --> 00:02:28,733
+00:02:24,967 --> 00:02:29,333
 Semakin tinggi tumpukan sampah, semakin pendek jarak yang terbaca.
 
 35
-00:02:34,033 --> 00:02:39,233
+00:02:34,633 --> 00:02:39,833
 ESP32 membandingkan jarak itu dengan kalibrasi saat kosong dan saat penuh,
 
 36
-00:02:39,233 --> 00:02:42,067
+00:02:39,833 --> 00:02:42,667
 lalu mengubahnya menjadi persentase isi.
 
 37
-00:02:50,967 --> 00:02:55,100
+00:02:51,567 --> 00:02:55,700
 Pengukuran diulang secara berkala, misalnya setiap lima menit.
 
 38
-00:02:32,600 --> 00:02:37,100
+00:02:33,200 --> 00:02:37,700
 Secara keseluruhan, SmartWaste memakai arsitektur empat lapis.
 
 39
-00:02:42,533 --> 00:02:45,967
+00:02:43,133 --> 00:02:46,567
 Lapisan perangkat terdiri dari ESP32 dan
 
 40
-00:02:45,967 --> 00:02:50,000
+00:02:46,567 --> 00:02:50,600
 sensor A02YYUW yang terpasang di tempat sampah.
 
 41
-00:02:58,333 --> 00:03:02,300
+00:02:58,933 --> 00:03:02,900
 Lapisan jaringan memakai LoRaWAN: gateway menerima data,
 
 42
-00:03:02,300 --> 00:03:05,500
+00:03:02,900 --> 00:03:06,100
 lalu network server meneruskannya lewat MQTT.
 
 43
-00:03:13,533 --> 00:03:17,767
+00:03:14,133 --> 00:03:18,367
 Lapisan platform adalah ThingsBoard, yang menyimpan telemetri,
 
 44
-00:03:17,767 --> 00:03:22,133
+00:03:18,367 --> 00:03:22,733
 menampilkan dasbor, dan memeriksa ambang batas lewat rule chain.
 
 45
-00:03:31,667 --> 00:03:36,033
+00:03:32,267 --> 00:03:36,633
 Lapisan aplikasi berupa Progressive Web Application untuk warga,
 
 46
-00:03:36,033 --> 00:03:38,367
+00:03:36,633 --> 00:03:38,967
 petugas kebersihan, dan pengelola.
 
 47
-00:03:45,933 --> 00:03:49,767
+00:03:46,533 --> 00:03:50,367
 Aplikasi mengambil data dari ThingsBoard melalui REST API,
 
 48
-00:03:49,767 --> 00:03:53,233
+00:03:50,367 --> 00:03:53,833
 jadi kondisi tempat sampah bisa dilihat dari ponsel.
 
 49
-00:03:18,167 --> 00:03:22,633
+00:03:18,767 --> 00:03:23,233
 Sekarang kita lihat aplikasinya dari sisi warga, mulai dari beranda.
 
 50
-00:03:28,033 --> 00:03:31,733
+00:03:28,633 --> 00:03:32,333
 Kartu hijau merangkum kondisi tempat sampah di sekitarnya.
 
 51
-00:03:36,367 --> 00:03:40,400
+00:03:36,967 --> 00:03:41,000
 Terlihat satu dari tiga hampir penuh, jumlah laporan aktif,
 
 52
-00:03:40,400 --> 00:03:42,367
+00:03:41,000 --> 00:03:42,967
 dan jadwal angkut berikutnya.
 
 53
-00:03:49,233 --> 00:03:54,433
+00:03:49,833 --> 00:03:55,033
 Daftar di bawahnya memakai warna: merah hampir penuh, kuning setengah,
 
 54
-00:03:54,433 --> 00:03:55,700
+00:03:55,033 --> 00:03:56,300
 hijau masih lega.
 
 55
-00:04:03,033 --> 00:04:05,100
+00:04:03,633 --> 00:04:05,700
 Pengguna mengetuk Lihat peta.
 
 56
-00:03:44,900 --> 00:03:49,200
+00:03:45,500 --> 00:03:50,300
 Peta menampilkan titik tempat sampah di kawasan InfinITS Tekno Sains Park,
 
 57
-00:03:49,200 --> 00:03:50,667
+00:03:50,300 --> 00:03:51,900
 dengan persentase isinya.
 
 58
-00:03:57,367 --> 00:04:02,633
+00:03:59,167 --> 00:04:04,433
 Pengguna memilih tempat sampah B, lalu lembar informasinya naik dari bawah.
 
 59
-00:04:09,433 --> 00:04:15,133
+00:04:11,233 --> 00:04:16,933
 Lembar itu memuat lokasi, persentase isi, waktu pembaruan, status sensor,
 
 60
-00:04:15,133 --> 00:04:16,533
+00:04:16,933 --> 00:04:18,333
 dan jadwal angkut.
 
 61
-00:04:24,500 --> 00:04:29,467
+00:04:26,300 --> 00:04:31,267
 Dari sini pengguna bisa membuka rute atau melaporkan masalah di titik ini.
 
 62
-00:04:11,900 --> 00:04:16,767
+00:04:13,100 --> 00:04:17,967
 Misalnya sampah di titik B meluap, pengguna menekan Lapor titik ini.
 
 63
-00:04:22,500 --> 00:04:25,800
+00:04:23,700 --> 00:04:27,000
 Pertama, ia memotret kondisi tempat sampah.
 
 64
-00:04:31,233 --> 00:04:34,633
+00:04:32,433 --> 00:04:35,833
 Lokasi terisi otomatis dan masih bisa diubah.
 
 65
-00:04:38,900 --> 00:04:43,333
+00:04:40,100 --> 00:04:44,533
 Lalu ia memilih kategori sampah menumpuk dan menulis deskripsi singkat.
 
 66
-00:04:51,100 --> 00:04:56,633
+00:04:52,300 --> 00:04:57,833
 Setelah Kirim laporan ditekan, laporan mendapat nomor dan diteruskan ke petugas.
 
 67
-00:05:03,900 --> 00:05:08,867
+00:05:05,100 --> 00:05:10,067
 Petugas memeriksa laporan, dan pengguna mendapat kabar saat masalahnya selesai.
 
 68
-00:04:45,467 --> 00:04:48,500
+00:04:46,667 --> 00:04:49,700
 Kabar penting dikirim ke halaman notifikasi.
 
 69
-00:04:52,467 --> 00:04:56,033
+00:04:53,667 --> 00:04:57,233
 Ketika tempat sampah A mencapai delapan puluh lima persen,
 
 70
-00:04:56,033 --> 00:04:58,767
+00:04:57,233 --> 00:04:59,967
 warga mendapat peringatan dan jadwal angkut.
 
 71
-00:05:05,933 --> 00:05:10,067
+00:05:07,133 --> 00:05:11,267
 Laporan tadi juga diberi kabar ketika sudah ditangani petugas.
 
 72
-00:05:15,133 --> 00:05:19,167
+00:05:16,333 --> 00:05:20,367
 Ada juga jadwal pengangkutan dan pengingat untuk memilah sampah.
 
 73
-00:05:06,400 --> 00:05:10,433
+00:05:07,600 --> 00:05:11,633
 Menu Edukasi berisi panduan pemilahan dalam tiga kategori.
 
 74
-00:05:15,400 --> 00:05:19,967
+00:05:16,600 --> 00:05:21,167
 Organik, seperti sisa makanan, daun kering, dan kulit buah,
 
 75
-00:05:19,967 --> 00:05:22,067
+00:05:21,167 --> 00:05:23,267
 bisa diolah menjadi kompos.
 
 76
-00:05:30,867 --> 00:05:35,033
+00:05:32,067 --> 00:05:36,233
 Anorganik, seperti plastik, kertas, kaleng, dan kaca,
 
 77
-00:05:35,033 --> 00:05:38,700
+00:05:36,233 --> 00:05:39,900
 dibersihkan lalu dipisahkan untuk didaur ulang.
 
 78
-00:05:48,600 --> 00:05:52,633
+00:05:49,800 --> 00:05:53,833
 B3, seperti baterai, lampu, dan obat kedaluwarsa,
 
 79
-00:05:52,633 --> 00:05:56,367
+00:05:53,833 --> 00:05:57,567
 jangan dicampur dan serahkan ke titik khusus.
 
 80
-00:06:06,267 --> 00:06:08,900
+00:06:07,467 --> 00:06:10,100
 Memilah dari rumah mempercepat daur ulang
 
 81
-00:06:08,900 --> 00:06:11,633
+00:06:10,100 --> 00:06:12,833
 dan mengurangi sampah yang berakhir di TPA.
 
 82
-00:05:42,767 --> 00:05:46,700
+00:05:43,967 --> 00:05:47,900
 Sekarang kita rangkai semuanya dalam satu skenario simulasi.
 
 83
-00:05:51,500 --> 00:05:55,400
+00:05:52,700 --> 00:05:56,600
 Pagi hari, tempat sampah A terisi enam puluh dua persen.
 
 84
-00:06:00,233 --> 00:06:04,367
+00:06:01,433 --> 00:06:05,567
 Saat sampah bertambah, sensor membaca jarak yang makin pendek,
 
 85
-00:06:04,367 --> 00:06:08,467
+00:06:05,567 --> 00:06:09,667
 dan ESP32 menghitung isinya menjadi delapan puluh lima persen.
 
 86
-00:06:17,633 --> 00:06:23,000
+00:06:18,833 --> 00:06:24,200
 Data dikirim lewat LoRaWAN setiap lima menit, lalu diteruskan ke ThingsBoard.
 
 87
-00:06:29,300 --> 00:06:33,433
+00:06:30,500 --> 00:06:34,633
 Rule chain mendeteksi isi melewati ambang delapan puluh persen,
 
 88
-00:06:33,433 --> 00:06:35,000
+00:06:34,633 --> 00:06:36,200
 lalu membuat peringatan.
 
 89
-00:06:41,567 --> 00:06:44,667
+00:06:42,767 --> 00:06:45,867
 Tempat sampah A masuk daftar prioritas angkut,
 
 90
-00:06:44,667 --> 00:06:47,400
+00:06:45,867 --> 00:06:48,600
 dan warga melihat statusnya hampir penuh.
 
 91
-00:06:54,167 --> 00:06:59,300
+00:06:55,367 --> 00:07:00,500
 Setelah sampah diangkut, jarak sensor kembali panjang, persentase turun,
 
 92
-00:06:59,300 --> 00:07:01,533
+00:07:00,500 --> 00:07:02,733
 dan status diperbarui otomatis.
 
 93
-00:06:28,433 --> 00:06:32,967
+00:06:29,633 --> 00:06:34,167
 Bagi warga, SmartWaste memberi informasi kondisi tempat sampah,
 
 94
-00:06:32,967 --> 00:06:37,367
+00:06:34,167 --> 00:06:38,567
 saluran pelaporan, panduan pemilahan, serta setoran dan poin.
 
 95
-00:06:47,167 --> 00:06:48,733
+00:06:48,367 --> 00:06:49,933
 Bagi petugas kebersihan,
 
 96
-00:06:48,733 --> 00:06:51,333
+00:06:49,933 --> 00:06:52,533
 peringatan dan daftar prioritas membantu
 
 97
-00:06:51,333 --> 00:06:54,800
+00:06:52,533 --> 00:06:56,000
 menentukan urutan angkut dan menindaklanjuti laporan.
 
 98
-00:07:03,367 --> 00:07:06,067
+00:07:04,567 --> 00:07:07,267
 Bagi pengelola dan Dinas Lingkungan Hidup,
 
 99
-00:07:06,067 --> 00:07:10,667
+00:07:07,267 --> 00:07:11,867
 dasbor dan rekap data membantu memantau kondisi dan menyusun kebijakan.
 
 100
-00:07:18,833 --> 00:07:22,433
+00:07:20,033 --> 00:07:23,633
 Sebagai catatan, setoran dan poin, daftar prioritas,
 
 101
-00:07:22,433 --> 00:07:27,867
+00:07:23,633 --> 00:07:29,067
 dan dasbor pengelola ada di proposal, tetapi belum ditampilkan pada mockup ini.
 
 102
-00:07:04,267 --> 00:07:08,600
+00:07:05,467 --> 00:07:09,800
 Ke depan, kami berencana menambah jumlah tempat sampah yang dipantau,
 
 103
-00:07:08,600 --> 00:07:13,433
+00:07:09,800 --> 00:07:14,633
 menambahkan notifikasi push, dan mengembangkan rekomendasi rute pengangkutan.
 
 104
-00:07:23,533 --> 00:07:28,000
+00:07:24,733 --> 00:07:29,200
 Kami juga ingin menambahkan sensor lain seperti sensor berat atau gas,
 
 105
-00:07:28,000 --> 00:07:31,233
+00:07:29,200 --> 00:07:32,433
 serta memperkirakan waktu penuh dari data historis.
 
 106
-00:07:23,200 --> 00:07:26,733
+00:07:24,400 --> 00:07:27,933
 SmartWaste menggabungkan pemantauan otomatis berbasis
 
 107
-00:07:26,733 --> 00:07:30,333
+00:07:27,933 --> 00:07:31,533
 IoT dengan partisipasi warga melalui aplikasi digital.
 
 108
-00:07:38,400 --> 00:07:39,100
+00:07:39,600 --> 00:07:40,300
 Harapannya,
 
 109
-00:07:39,100 --> 00:07:41,600
+00:07:40,300 --> 00:07:42,800
 pengangkutan sampah menjadi lebih tepat
 
 110
-00:07:41,600 --> 00:07:44,300
+00:07:42,800 --> 00:07:45,500
 waktu dan lingkungan menjadi lebih bersih.
 
 111
-00:07:51,067 --> 00:07:54,033
+00:07:52,267 --> 00:07:55,233
 Kami Kelompok 11. Terima kasih.
 
 112
-00:08:00,267 --> 00:08:03,500
+00:08:01,467 --> 00:08:04,700
 Cuplikan suasana memakai rekaman stok dari Pexels,
 
 113
-00:08:03,500 --> 00:08:06,433
+00:08:04,700 --> 00:08:07,633
 dengan kredit pada daftar referensi di layar.
 
