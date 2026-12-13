@@ -19,7 +19,9 @@
 
 - Tidak mengubah konsep SmartWaste dan tidak menambah fitur yang tidak ada di proposal.
 - UI mengikuti mockup (warna hijau, latar terang, kartu status, peta dan lembar informasi).
-- Tidak mengklaim integrasi real-time: data sensor pada video adalah simulasi.
+- Tidak mengklaim integrasi real-time: data sensor pada video adalah simulasi alur kerja.
+- Cuplikan suasana memakai rekaman stok Pexels dengan kredit di sudut dan daftar
+  referensi di akhir video; rekaman tim sendiri bisa menggantikannya.
 - Tidak mengarang angka hasil pengujian, statistik, atau keberhasilan implementasi.
 - Fitur yang ada di proposal tetapi belum ada di mockup (setoran dan poin, daftar prioritas
   petugas, dasbor pengelola) disebut sebagai bagian proposal, bukan sebagai tampilan aplikasi.
