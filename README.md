@@ -7,6 +7,11 @@ jadi subtitle, animasi UI, dan animasi alur kerja semuanya sinkron dengan narasi
 Hasil akhir: `out/SmartWaste-final.mp4` — 1920 × 1080, 30 fps, subtitle Indonesia tertanam.
 Berkas subtitle terpisah: `subtitles/SmartWaste.srt`. Naskah: [docs/NASKAH.md](docs/NASKAH.md).
 
+Video final yang sudah dirender diunggah ke tab **Releases** repositori ini
+(berkas `SmartWaste-final.mp4`, `SmartWaste.srt`, `naskah.md`), dan juga tersimpan
+sebagai artifact pada halaman run di tab **Actions**. Gambar pratinjau tiap bagian ada
+di folder `stills/`.
+
 ## Isi video (sekitar 7 menit)
 
 | Bagian | Adegan | Isi |
