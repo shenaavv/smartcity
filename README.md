@@ -31,25 +31,28 @@ Semua angka pada video adalah **data contoh** untuk simulasi alur kerja, bukan h
 pengujian lapangan. Bagian 5 diberi tanda `SIMULASI ALUR KERJA`, dan adegan peta diberi
 tanda `Rencana penempatan simulasi: Danau Infinits ITS`.
 
-## Rekaman nyata (opsional, disarankan)
+## Rekaman nyata
 
-Adegan yang memakai rekaman lokasi asli: pembuka, permasalahan, lokasi, dan alat.
-Simpan berkas rekaman ke folder `public/footage/` dengan nama berikut:
+Adegan yang memakai rekaman nyata: pembuka, permasalahan, lokasi, dan alat.
+Klip yang sekarang ada di `public/footage/` adalah cuplikan stok Pexels yang bebas dipakai,
+dengan kredit kecil di sudut kanan bawah dan daftar referensi di akhir video:
 
-| Berkas | Dipakai di | Isi yang disarankan |
+| Berkas | Dipakai di | Isi |
 |---|---|---|
-| `public/footage/opening.mp4` | Pembuka | Tempat sampah di tepi Danau Infinits, kamera bergerak pelan |
-| `public/footage/problem.mp4` | Permasalahan | Tumpukan sampah, kondisi tempat sampah, petugas |
-| `public/footage/site.mp4` | Lokasi simulasi | Pandangan danau dan tiga titik penempatan |
-| `public/footage/device.mp4` | Alat | Unit sensor pada tutup tempat sampah, saat dirakit atau diuji |
+| `public/footage/opening.mp4` | Pembuka | Walkway tepi danau — Pexels, Stock Videos of Moldova by Codebase.Media |
+| `public/footage/problem.mp4` | Permasalahan | Orang membuang kantong sampah ke tempat sampah — Pexels, Oleh Sokolovsky |
+| `public/footage/site.mp4` | Lokasi simulasi | Memakai `opening.mp4` dengan potongan awal berbeda |
+| `public/footage/device.mp4` | Alat | Perakitan komponen elektronik — Pexels, Mikhail Nilov |
 
-Format `.mp4` (H.264) atau foto `.jpg` / `.png`. Kalau berkas belum ada, adegan memakai
-ilustrasi, jadi render tetap berjalan. Begitu berkasnya ada, `npm run prepare` mencatatnya
-dan video otomatis memakai rekaman tersebut. Aplikasi, cara alat bekerja, arsitektur, dan
-simulasi alur kerja tetap berupa animasi.
+**Ganti dengan rekaman tim sendiri:** timpa berkas di atas dengan rekaman lokasi asli
+(Danau Infinits ITS dan alatnya). Format `.mp4` (H.264) atau foto `.jpg` / `.png`.
+Kalau berkasnya belum ada, adegan memakai ilustrasi, jadi render tetap berjalan.
 
-Untuk menambahkan berkas, di aplikasi ini buka Files, tekan +, lalu pilih berkas dari
-aplikasi Files. Setelah itu minta render ulang.
+Untuk menambahkan atau menimpa berkas, di aplikasi ini buka Files, tekan +, lalu pilih
+berkas dari aplikasi Files. Setelah itu minta render ulang. Kalau memakai rekaman sendiri,
+ubah juga teks kredit di `src/ui/Footage.jsx` dan daftar di `src/scenes/Closing.jsx`.
+
+Aplikasi, cara alat bekerja, arsitektur, dan simulasi alur kerja tetap berupa animasi.
 
 ## Cara render
 
