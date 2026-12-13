@@ -3,7 +3,7 @@ import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {C, FONT, BINS} from '../theme.js';
 import {CL, prog, pop, pulse, lerp, clamp01} from '../anim.js';
 import {Logo, Headline, Body, PartChip, Bin} from '../ui/Kit.jsx';
-import {Footage, FootageFrame, footageSrc} from '../ui/Footage.jsx';
+import {FootageFrame, footageSrc, CREDITS} from '../ui/Footage.jsx';
 import {Icon} from '../ui/Icon.jsx';
 
 const Word = ({children, delay, frame, color = C.ink, size = 84}) => {
@@ -236,7 +236,15 @@ export const Opening = ({scene, footage}) => {
           </div>
         </div>
       </div>
-      {clip ? <FootageFrame src={clip} style={{right: 118, top: 194, width: 720, height: 600}} label="Rekaman lokasi" sub="Danau Infinits ITS · rekaman tim" /> : null}
+      {clip ? (
+        <FootageFrame
+          src={clip}
+          style={{right: 118, top: 194, width: 720, height: 600}}
+          label="Rekaman ilustrasi"
+          sub="Suasana taman dan danau · cuplikan stok Pexels"
+          credit={CREDITS.opening}
+        />
+      ) : null}
     </AbsoluteFill>
   );
 };

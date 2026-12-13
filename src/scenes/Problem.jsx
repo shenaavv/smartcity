@@ -4,7 +4,7 @@ import {C, FONT} from '../theme.js';
 import {prog, lerp, pulse} from '../anim.js';
 import {PartChip, Headline, Body, Card} from '../ui/Kit.jsx';
 import {Icon} from '../ui/Icon.jsx';
-import {FootageFrame, footageSrc} from '../ui/Footage.jsx';
+import {FootageFrame, footageSrc, CREDITS} from '../ui/Footage.jsx';
 
 const ProblemCard = ({t, icon, kicker, title, note, order, frame}) => {
   const on = prog(frame, t, 20);
@@ -147,7 +147,7 @@ export const Problem = ({scene, footage}) => {
           </svg>
         </div>
 
-        {clip ? <FootageFrame src={clip} style={{right: 0, top: 0, width: 760, height: 566}} radius={28} label="Rekaman lokasi" sub="Tempat sampah di tepi danau · rekaman tim" /> : null}
+        {clip ? <FootageFrame src={clip} style={{right: 0, top: 0, width: 760, height: 566}} radius={28} label="Rekaman ilustrasi" sub="Sampah dibuang ke tempat sampah umum · cuplikan stok" credit={CREDITS.problem} /> : null}
 
         <div
           style={{

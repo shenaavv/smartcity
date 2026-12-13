@@ -12,6 +12,7 @@ export const Closing = ({scene}) => {
   const t2 = prog(f, c[0].from + 10, 22);
   const t3 = prog(f, c[1].from + 10, 22);
   const t4 = prog(f, c[2].from, 24);
+  const refs = prog(f, c[3] ? c[3].from - 10 : 1e9, 20);
   const glow = pulse(f, c[2].from + 10, 60);
 
   return (
@@ -57,6 +58,35 @@ export const Closing = ({scene}) => {
           Kanafira Vanesha Putri · S. Farhan Baig · Adiwidya Budi Pratama
         </div>
       </div>
+
+      {refs > 0 ? (
+        <AbsoluteFill style={{background: 'rgba(7,18,12,0.94)', opacity: refs, justifyContent: 'center', alignItems: 'center'}}>
+          <div style={{width: 1180}}>
+            <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, marginBottom: 22}}>
+              <Icon name="List" size={20} color="#8CF0B1" />
+              <div style={{fontSize: 20, fontWeight: 800, letterSpacing: '0.16em', color: 'rgba(255,255,255,0.7)'}}>REFERENSI DAN KREDIT</div>
+            </div>
+            <div style={{display: 'flex', flexDirection: 'column', gap: 9}}>
+              {[
+                ['Cuplikan stok', 'Pexels — Stock Videos of Moldova by Codebase.Media (walkway tepi danau)'],
+                ['Cuplikan stok', 'Pexels — Oleh Sokolovsky (membuang sampah ke tempat sampah)'],
+                ['Cuplikan stok', 'Pexels — Mikhail Nilov (perakitan komponen elektronik)'],
+                ['Proposal', 'SmartWaste, Kelompok 11, GEMASTIK Smart City'],
+                ['Sensor dan papan', 'DFRobot A02YYUW (SEN0311); ESP32 DevKit V1'],
+                ['Platform dan data', 'ThingsBoard; SIPSN Kementerian Lingkungan Hidup'],
+              ].map(([k, v]) => (
+                <div key={v} style={{display: 'flex', gap: 16, alignItems: 'baseline'}}>
+                  <div style={{width: 190, textAlign: 'right', fontSize: 15, fontWeight: 800, color: 'rgba(255,255,255,0.45)'}}>{k}</div>
+                  <div style={{flex: 1, fontSize: 18, fontWeight: 600, color: 'rgba(255,255,255,0.86)', lineHeight: 1.4}}>{v}</div>
+                </div>
+              ))}
+            </div>
+            <div style={{marginTop: 22, textAlign: 'center', fontSize: 15, fontWeight: 600, color: 'rgba(255,255,255,0.45)', lineHeight: 1.5}}>
+              Musik latar dibuat sendiri oleh tim. Referensi gaya penyampaian: video GEMASTIK BIMA dan NAGARA.
+            </div>
+          </div>
+        </AbsoluteFill>
+      ) : null}
     </AbsoluteFill>
   );
 };

@@ -181,7 +181,8 @@ export const SCENES = [
     cues: [
       {id: '15-1', text: 'SmartWaste menggabungkan pemantauan otomatis berbasis IoT dengan partisipasi warga melalui aplikasi digital.'},
       {id: '15-2', text: 'Harapannya, pengangkutan sampah menjadi lebih tepat waktu dan lingkungan menjadi lebih bersih.'},
-      {id: '15-3', text: 'Kami Kelompok 11. Terima kasih.', pause: 1.6},
+      {id: '15-3', text: 'Kami Kelompok 11. Terima kasih.', pause: 1.2},
+      {id: '15-4', text: 'Cuplikan suasana memakai rekaman stok dari Pexels, dengan kredit pada daftar referensi di layar.', pause: 1.6},
     ],
   },
 ];

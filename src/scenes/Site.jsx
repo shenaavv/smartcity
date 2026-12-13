@@ -5,7 +5,7 @@ import {prog, pulse} from '../anim.js';
 import {PartChip, Headline, Body, Card} from '../ui/Kit.jsx';
 import {Icon} from '../ui/Icon.jsx';
 import {MiniMap} from '../ui/MiniMap.jsx';
-import {FootageFrame, footageSrc} from '../ui/Footage.jsx';
+import {FootageFrame, footageSrc, CREDITS} from '../ui/Footage.jsx';
 
 const PINS = [
   {id: 'A', x: 330, y: 186, fill: 85},
@@ -16,7 +16,7 @@ const PINS = [
 export const Site = ({scene, footage}) => {
   const f = useCurrentFrame();
   const c = scene.cues;
-  const clip = footageSrc(footage, 'site');
+  const clip = footageSrc(footage, 'site') ?? footageSrc(footage, 'opening');
   const mapIn = prog(f, 0, 24);
   const pinsOn = prog(f, c[0].from + 16, 20);
   const noteOn = prog(f, c[1].from, 18);
@@ -81,7 +81,7 @@ export const Site = ({scene, footage}) => {
         <div style={{position: 'absolute', inset: 0, overflow: 'hidden'}}>
           <MiniMap width={860} pins={PINS} selected={null} showLabels={pinsOn > 0.5} style={{position: 'absolute', top: 74, left: 0, opacity: 0.5 + pinsOn * 0.5}} />
         </div>
-        {clip ? <FootageFrame src={clip} style={{left: 0, top: 0, width: 860, height: 600}} radius={0} label="Rekaman lokasi" sub="Tepi Danau Infinits ITS · rekaman tim" /> : null}
+        {clip ? <FootageFrame src={clip} startFrom={110} style={{left: 0, top: 0, width: 860, height: 600}} radius={0} label="Rencana penempatan simulasi" sub="Danau Infinits ITS · titik A, B, C" credit={CREDITS.site} /> : null}
         <div style={{position: 'absolute', left: 16, top: 16, display: 'flex', alignItems: 'center', gap: 9, padding: '8px 14px', borderRadius: 999, background: 'rgba(15,23,42,0.88)', color: C.white, fontSize: 16, fontWeight: 700}}>
           <span style={{width: 7, height: 7, borderRadius: 999, background: '#4ADE80'}} />
           Peta kawasan Danau Infinits

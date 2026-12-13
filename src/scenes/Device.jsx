@@ -4,7 +4,7 @@ import {C, FONT} from '../theme.js';
 import {prog, pulse, lerp} from '../anim.js';
 import {PartChip, Headline, Body, Card} from '../ui/Kit.jsx';
 import {Icon} from '../ui/Icon.jsx';
-import {FootageFrame, footageSrc} from '../ui/Footage.jsx';
+import {FootageFrame, footageSrc, CREDITS} from '../ui/Footage.jsx';
 
 const ROWS = [
   {id: 'esp', no: '01', icon: 'Cpu', name: 'ESP32 DevKit V1', spec: 'Mikrokontroler: membaca sensor dan menghitung isi', cue: 2, tag: 'Otak rangkaian'},
@@ -147,7 +147,7 @@ export const Device = ({scene, footage}) => {
         <div style={{position: 'absolute', left: 20, top: 92, transform: 'scale(0.74)', transformOrigin: 'top left'}}>
           <LidCutaway f={f} c={c} fill={fill} sonar={Math.min(1, sonar)} hi={active} />
         </div>
-        {clip ? <FootageFrame src={clip} style={{left: 16, top: 84, width: 748, height: 430}} radius={20} label="Rekaman alat" sub="Unit sensor pada tutup tempat sampah" /> : null}
+        {clip ? <FootageFrame src={clip} style={{left: 16, top: 84, width: 748, height: 430}} radius={20} label="Rekaman ilustrasi" sub="Perakitan komponen elektronik · cuplikan stok" credit={CREDITS.device} /> : null}
       </Card>
 
       <div style={{position: 'absolute', left: 930, top: 146, width: 870}}>
