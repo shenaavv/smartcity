@@ -140,8 +140,8 @@ export const Device = ({scene, footage}) => {
             <Icon name="Scissors" size={17} color={C.greenDark} />
           </div>
           <div>
-            <div style={{fontSize: 18, fontWeight: 800, color: C.ink}}>Potongan tutup tempat sampah</div>
-            <div style={{fontSize: 14, color: C.sub, fontWeight: 600}}>Sensor dipasang menghadap ke bawah</div>
+            <div style={{fontSize: 18, fontWeight: 800, color: C.ink}}>{clip ? 'Rekaman perakitan alat' : 'Potongan tutup tempat sampah'}</div>
+            <div style={{fontSize: 14, color: C.sub, fontWeight: 600}}>{clip ? 'Komponen dirangkai pada PCB' : 'Sensor dipasang menghadap ke bawah'}</div>
           </div>
         </div>
         <div style={{position: 'absolute', left: 20, top: 92, transform: 'scale(0.74)', transformOrigin: 'top left'}}>

@@ -241,7 +241,7 @@ export const Opening = ({scene, footage}) => {
           src={clip}
           style={{right: 118, top: 194, width: 720, height: 600}}
           label="Rekaman ilustrasi"
-          sub="Suasana taman dan danau · cuplikan stok Pexels"
+          sub="Suasana taman dan danau"
           credit={CREDITS.opening}
         />
       ) : null}

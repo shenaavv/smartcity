@@ -22,9 +22,9 @@ export const footageSrc = (footage, key) => (footage && footage[key] ? footage[k
 
 // Kredit cuplikan stok, diulang di daftar referensi pada akhir video.
 export const CREDITS = {
-  opening: 'Cuplikan: Pexels · Stock Videos of Moldova by Codebase.Media',
+  opening: 'Cuplikan: Pexels · Codebase.Media',
   problem: 'Cuplikan: Pexels · Oleh Sokolovsky',
-  site: 'Cuplikan: Pexels · Stock Videos of Moldova by Codebase.Media',
+  site: 'Cuplikan: Pexels · Codebase.Media',
   device: 'Cuplikan: Pexels · Mikhail Nilov',
 };
 
@@ -39,12 +39,12 @@ export const FootageFrame = ({src, style, label, sub, credit, startFrom = 0, rad
       </div>
     ) : null}
     {sub ? (
-      <div style={{position: 'absolute', left: 18, right: 150, bottom: 16, color: '#fff', fontSize: 17, fontWeight: 700, lineHeight: 1.4, textShadow: '0 2px 12px rgba(0,0,0,0.5)'}}>
+      <div style={{position: 'absolute', left: 18, right: 210, bottom: 16, color: '#fff', fontSize: 16, fontWeight: 700, lineHeight: 1.4, textShadow: '0 2px 12px rgba(0,0,0,0.5)'}}>
         {sub}
       </div>
     ) : null}
     {credit ? (
-      <div style={{position: 'absolute', right: 12, bottom: 8, color: 'rgba(255,255,255,0.72)', fontSize: 12, fontWeight: 600, fontFamily: FONT, textShadow: '0 1px 6px rgba(0,0,0,0.6)'}}>
+      <div style={{position: 'absolute', right: 12, bottom: 10, maxWidth: 250, textAlign: 'right', color: 'rgba(255,255,255,0.78)', fontSize: 11.5, fontWeight: 600, fontFamily: FONT, lineHeight: 1.3, textShadow: '0 1px 6px rgba(0,0,0,0.6)'}}>
         {credit}
       </div>
     ) : null}
