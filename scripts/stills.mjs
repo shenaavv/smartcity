@@ -43,7 +43,7 @@ const main = async () => {
     try {
       execFileSync(
         'npx',
-        ['remotion', 'still', 'src/index.jsx', 'SmartWaste', path.join('stills', name), `--frame=${frame}`, '--props=out/timeline.json', '--overwrite'],
+        ['remotion', 'still', 'src/index.jsx', 'SmartWaste', path.join('stills', name), `--frame=${frame}`, '--props=out/timeline.json', '--scale=0.5', '--overwrite'],
         {cwd: root, stdio: 'inherit'},
       );
     } catch (err) {
