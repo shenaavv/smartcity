@@ -81,9 +81,9 @@ export const Site = ({scene, footage}) => {
       <Card pad={0} style={{position: 'absolute', right: 110, top: 148, width: 860, height: 736, overflow: 'hidden', opacity: mapIn, transform: `translateY(${(1 - mapIn) * 20}px)`}}>
         <div style={{position: 'absolute', inset: 0, overflow: 'hidden'}}>
           <ParkMap width={860} pins={[
-            {id: 'A', x: 392, y: 430, fill: 85},
-            {id: 'B', x: 556, y: 470, fill: 62},
-            {id: 'C', x: 470, y: 596, fill: 24},
+            {id: 'A', x: 404, y: 470, fill: 85},
+            {id: 'B', x: 572, y: 508, fill: 62},
+            {id: 'C', x: 470, y: 606, fill: 24},
           ]} selected={null} />
         </div>
         <div style={{position: 'absolute', left: 16, top: 16, display: 'flex', alignItems: 'center', gap: 9, padding: '8px 14px', borderRadius: 999, background: 'rgba(15,23,42,0.9)', border: '1px solid rgba(255,255,255,0.18)', color: C.white, fontSize: 16, fontWeight: 700}}>

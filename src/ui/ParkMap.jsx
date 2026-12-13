@@ -63,16 +63,16 @@ export const ParkMap = ({width = 860, pins = [], selected = null}) => {
         <text x="800" y="620" textAnchor="middle">Jl. Hidrografi</text>
       </g>
 
-      <text x="470" y="452" textAnchor="middle" fontSize="22" fontWeight="800" fill="#8FE3B4" fontFamily={FONT}>
+      <text x="470" y="392" textAnchor="middle" fontSize="20" fontWeight="800" fill="#8FE3B4" fontFamily={FONT}>
         InfinITS
       </text>
-      <text x="470" y="478" textAnchor="middle" fontSize="22" fontWeight="800" fill="#8FE3B4" fontFamily={FONT}>
+      <text x="470" y="414" textAnchor="middle" fontSize="20" fontWeight="800" fill="#8FE3B4" fontFamily={FONT}>
         Tekno Sains Park
       </text>
 
       {/* penanda tengah: lokasi terpilih di peta asli */}
-      <g transform="translate(470 540)">
-        <circle r="34" fill="#DC2626" opacity="0.18" />
+      <g transform="translate(360 512)">
+        <circle r="30" fill="#DC2626" opacity="0.18" />
         <path d="M0 -26 C-15 -26 -26 -14 -26 0 C-26 18 0 40 0 40 C0 40 26 18 26 0 C26 -14 15 -26 0 -26 Z" fill="#E23B3B" stroke="#FFFFFF" strokeWidth="3" />
         <circle cy="-2" r="9" fill="#FFFFFF" />
       </g>
