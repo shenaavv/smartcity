@@ -1,0 +1,92 @@
+# SmartWaste — video demonstrasi final
+
+Video presentasi dan demonstrasi SmartWaste untuk GEMASTIK Smart City, Kelompok 34.
+Dibuat dengan [Remotion](https://www.remotion.dev): setiap adegan adalah komponen React,
+jadi subtitle, animasi UI, dan animasi alur kerja semuanya sinkron dengan narasi.
+
+Hasil akhir: `out/SmartWaste-final.mp4` — 1920 × 1080, 30 fps, subtitle Indonesia tertanam.
+Berkas subtitle terpisah: `subtitles/SmartWaste.srt`. Naskah: [docs/NASKAH.md](docs/NASKAH.md).
+
+## Isi video (sekitar 7 menit)
+
+| Bagian | Adegan | Isi |
+|---|---|---|
+| 1 | `opening` | Judul, subjudul, identitas GEMASTIK Kelompok 34, tiga anggota |
+| 2 | `problem` | Pemantauan manual, penumpukan, jadwal tetap, partisipasi warga |
+| 3 | `site` | Rencana penempatan simulasi: tiga titik di Danau Infinits ITS |
+| 3 | `device` | Mockup alat: ESP32, A02YYUW, LoRa, baterai, buck converter, casing |
+| 3 | `sensing` | Animasi sensor mengukur jarak lalu menghitung persentase isi |
+| 3 | `arch` | Animasi aliran data empat lapis dengan LoRaWAN dan ThingsBoard |
+| 4 | `home`, `map`, `report`, `notif`, `edu` | Demonstrasi UI: beranda, peta, lapor, notifikasi, edukasi |
+| 5 | `flow` | Simulasi alur kerja 62% → 85% → peringatan → prioritas → diangkut |
+| 6 | `benefit`, `roadmap` | Manfaat bagi tiga pihak, lalu rencana pengembangan |
+| 7 | `closing` | Kesimpulan, identitas, terima kasih |
+
+Semua angka pada video adalah **data contoh** untuk simulasi alur kerja, bukan hasil
+pengujian lapangan. Bagian 5 diberi tanda `SIMULASI ALUR KERJA`, dan adegan peta diberi
+tanda `Rencana penempatan simulasi: Danau Infinits ITS`.
+
+## Cara render
+
+Render berjalan di GitHub Actions karena proyek ini tidak butuh server sendiri.
+
+1. Buka tab **Actions** → **Render SmartWaste** → **Run workflow** untuk merender semuanya,
+   atau push commit dengan pesan yang memuat `[render]`.
+2. Selesai render, video tersedia di dua tempat: artifact `smartwaste-video` pada halaman run,
+   dan rilis `video-final` di tab **Releases**.
+3. Untuk sekadar memeriksa tampilan, push commit dengan pesan memuat `[stills]`.
+   Adegan dirender jadi gambar di folder `stills/`, lalu di-commit otomatis.
+
+Di komputer sendiri (butuh Node.js 20+):
+
+```
+npm install
+npm run prepare     # narasi, musik, timeline, subtitle
+npm run render      # video final ke out/SmartWaste-final.mp4
+npm run studio      # pratinjau interaktif Remotion Studio
+```
+
+## Narasi
+
+Narasi memakai suara panduan yang dibuat otomatis dari naskah di `src/script.js`
+(berkasnya ada di `public/voice/tts/`, ikut di-commit supaya render berikutnya tidak
+mengulang).
+
+**Dubbing tim sendiri:** rekam tiap kalimat, beri nama sesuai id kalimat
+(`01-1`, `01-2`, … di [docs/NASKAH.md](docs/NASKAH.md)), simpan sebagai
+`public/voice/01-1.wav` (atau `.mp3` / `.m4a`). Berkas itu otomatis menggantikan suara
+panduan, dan subtitle serta animasi menyesuaikan panjang rekaman. Tidak perlu mengubah kode.
+
+Musik latar dibuat sendiri oleh `scripts/prepare.mjs` (pad ambient 64 detik, diulang),
+jadi tidak ada berkas musik berlisensi pihak lain di repositori ini.
+
+## Struktur
+
+```
+src/
+├── index.jsx        titik masuk Remotion
+├── Root.jsx         satu komposisi: SmartWaste, 1920×1080, 30 fps
+├── Video.jsx        menyusun adegan, narasi per kalimat, musik, subtitle
+├── script.js        naskah narasi, urutan adegan, ejaan untuk suara panduan
+├── timeline.js      durasi dan posisi setiap kalimat serta subtitle
+├── anim.js          pembantu animasi (progres, spring, keyframe, jalur)
+├── theme.js         warna, tipografi, data simulasi tiga titik
+├── Subtitles.jsx    subtitle tertanam, satu kalimat per baris
+├── ui/              logo, kartu, peta, mockup layar aplikasi
+└── scenes/          satu berkas per adegan video
+scripts/
+├── prepare.mjs      narasi + musik + timeline + SRT + naskah
+├── stills.mjs       render gambar pratinjau
+└── verify.mjs       pemeriksaan durasi, subtitle, audio
+```
+
+## Data yang dipakai
+
+- Naskah mengikuti proposal "SmartWaste: Sistem Pemantauan Kepenuhan Tempat Sampah dan
+  Pelaporan Masyarakat Berbasis Internet of Things" (Kelompok 34).
+- Perangkat keras sesuai proposal: ESP32 DevKit V1, sensor ultrasonik A02YYUW, baterai
+  Li-ion 18650 dengan modul pengisi daya, buck converter, casing tahan air, PCB dan kabel jumper.
+- Jaringan memakai **LoRaWAN** (modul LoRa), menggantikan Wi-Fi, sesuai permintaan revisi.
+- Platform ThingsBoard, aplikasi Progressive Web Application.
+- Lokasi: **Danau Infinits ITS**, tiga unit tempat sampah, ditandai sebagai rencana penempatan simulasi.
+- Ambang status: aman di bawah 55%, setengah terisi 55–79%, hampir penuh 80% ke atas.

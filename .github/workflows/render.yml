@@ -1,0 +1,74 @@
+name: Render SmartWaste
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stills:
+    if: contains(github.event.head_commit.message, '[stills]') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: node scripts/prepare.mjs
+      - run: node scripts/stills.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smartwaste-stills
+          path: stills
+      - name: Simpan still ke repositori
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add stills public/voice/tts subtitles docs out/naskah.md
+          git commit -m "[skip ci] still dan naskah" || echo "tidak ada perubahan"
+          git push || echo "tidak bisa push"
+
+  video:
+    if: contains(github.event.head_commit.message, '[render]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - name: Siapkan narasi, musik, timeline, subtitle
+        run: node scripts/prepare.mjs
+      - name: Render video 1920x1080
+        run: npx remotion render src/index.jsx SmartWaste out/SmartWaste-final.mp4 --props=out/timeline.json --codec=h264 --crf=18 --concurrency=4
+      - name: Periksa hasil
+        run: node scripts/verify.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smartwaste-video
+          path: |
+            out/SmartWaste-final.mp4
+            subtitles/SmartWaste.srt
+            out/naskah.md
+      - name: Simpan subtitle dan naskah ke repositori
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add subtitles docs public/voice/tts
+          git commit -m "[skip ci] subtitle dan naskah" || echo "tidak ada perubahan"
+          git push || echo "tidak bisa push"
+      - name: Terbitkan rilis dengan video
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: video-final
+          name: SmartWaste video final
+          body: Video demonstrasi SmartWaste, Kelompok 34, GEMASTIK Smart City. Subtitle bahasa Indonesia tertanam, berkas SRT disertakan.
+          files: |
+            out/SmartWaste-final.mp4
+            subtitles/SmartWaste.srt
+            out/naskah.md
