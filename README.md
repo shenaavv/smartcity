@@ -17,9 +17,9 @@ di folder `stills/`.
 | Bagian | Adegan | Isi |
 |---|---|---|
 | 1 | `opening` | Judul, subjudul, identitas GEMASTIK Kelompok 11, tiga anggota |
-| 2 | `problem` | Pemantauan manual, penumpukan, jadwal tetap, partisipasi warga |
+| 2 | `problem` | Rekaman nyata tumpukan sampah, lalu pemantauan manual dan jadwal tetap |
 | 3 | `site` | Rencana penempatan simulasi: tiga titik di Danau Infinits ITS |
-| 3 | `device` | Mockup alat: ESP32, A02YYUW, LoRa, baterai, buck converter, casing |
+| 3 | `device` | Mockup alat (animasi): ESP32, A02YYUW, LoRa, baterai, buck converter, casing |
 | 3 | `sensing` | Animasi sensor mengukur jarak lalu menghitung persentase isi |
 | 3 | `arch` | Animasi aliran data empat lapis dengan LoRaWAN dan ThingsBoard |
 | 4 | `home`, `map`, `report`, `notif`, `edu` | Demonstrasi UI: beranda, peta, lapor, notifikasi, edukasi |
