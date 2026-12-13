@@ -81,7 +81,7 @@ export const Site = ({scene, footage}) => {
         <div style={{position: 'absolute', inset: 0, overflow: 'hidden', opacity: clip ? 0 : 1}}>
           <MiniMap width={860} pins={PINS} selected={null} showLabels={pinsOn > 0.5} style={{position: 'absolute', top: 74, left: 0, opacity: 0.5 + pinsOn * 0.5}} />
         </div>
-        {clip ? <FootageFrame src={clip} startFrom={110} style={{left: 0, top: 0, width: 860, height: 700}} radius={0} label="Rencana penempatan simulasi" sub="Danau Infinits ITS · titik A, B, C" credit={CREDITS.site} /> : null}
+        {clip ? <FootageFrame src={clip} startFrom={110} style={{left: 0, top: 0, width: 860, height: 736}} radius={0} label="Rencana penempatan simulasi" sub="Danau Infinits ITS · titik A, B, C" credit={CREDITS.site} captionBottom={96} /> : null}
         <div style={{position: 'absolute', left: 16, top: 16, display: 'flex', alignItems: 'center', gap: 9, padding: '8px 14px', borderRadius: 999, background: 'rgba(15,23,42,0.88)', color: C.white, fontSize: 16, fontWeight: 700, opacity: clip ? 0 : 1}}>
           <span style={{width: 7, height: 7, borderRadius: 999, background: '#4ADE80'}} />
           {clip ? 'Danau Infinits ITS' : 'Peta kawasan Danau Infinits'}

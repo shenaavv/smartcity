@@ -147,7 +147,7 @@ export const Problem = ({scene, footage}) => {
           </svg>
         </div>
 
-        {clip ? <FootageFrame src={clip} style={{right: 0, top: 0, width: 760, height: 780}} radius={28} label="Rekaman ilustrasi" sub="Sampah dibuang ke tempat sampah umum" credit={CREDITS.problem} /> : null}
+        {clip ? <FootageFrame src={clip} style={{right: 0, top: 0, width: 760, height: 780}} radius={28} label="Rekaman ilustrasi" sub="Sampah dibuang ke tempat sampah umum" credit={CREDITS.problem} captionBottom={150} /> : null}
 
         <div
           style={{

@@ -28,7 +28,7 @@ export const CREDITS = {
   device: 'Cuplikan: Pexels · Mikhail Nilov',
 };
 
-export const FootageFrame = ({src, style, label, sub, credit, startFrom = 0, radius = 34}) => (
+export const FootageFrame = ({src, style, label, sub, credit, startFrom = 0, radius = 34, captionBottom = 16}) => (
   <div style={{position: 'absolute', overflow: 'hidden', borderRadius: radius, border: '1px solid rgba(15,23,42,0.12)', boxShadow: '0 60px 90px -60px rgba(15,23,42,0.55)', ...style}}>
     <Footage src={src} startFrom={startFrom} style={{position: 'absolute'}} />
     <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg,rgba(15,23,42,0.30) 0%,rgba(15,23,42,0) 32%,rgba(15,23,42,0.58) 100%)'}} />
@@ -39,12 +39,12 @@ export const FootageFrame = ({src, style, label, sub, credit, startFrom = 0, rad
       </div>
     ) : null}
     {sub ? (
-      <div style={{position: 'absolute', left: 18, right: 210, bottom: 16, color: '#fff', fontSize: 16, fontWeight: 700, lineHeight: 1.4, textShadow: '0 2px 12px rgba(0,0,0,0.5)'}}>
+      <div style={{position: 'absolute', left: 18, right: 210, bottom: captionBottom, color: '#fff', fontSize: 16, fontWeight: 700, lineHeight: 1.4, textShadow: '0 2px 12px rgba(0,0,0,0.5)'}}>
         {sub}
       </div>
     ) : null}
     {credit ? (
-      <div style={{position: 'absolute', right: 12, bottom: 10, maxWidth: 250, textAlign: 'right', color: 'rgba(255,255,255,0.78)', fontSize: 11.5, fontWeight: 600, fontFamily: FONT, lineHeight: 1.3, textShadow: '0 1px 6px rgba(0,0,0,0.6)'}}>
+      <div style={{position: 'absolute', right: 12, bottom: captionBottom - 6, maxWidth: 250, textAlign: 'right', color: 'rgba(255,255,255,0.82)', fontSize: 11.5, fontWeight: 600, fontFamily: FONT, lineHeight: 1.3, textShadow: '0 1px 6px rgba(0,0,0,0.6)'}}>
         {credit}
       </div>
     ) : null}
