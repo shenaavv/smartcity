@@ -4,7 +4,7 @@ import {C, FONT, BINS} from '../theme.js';
 import {prog, pulse} from '../anim.js';
 import {PartChip, Headline, Body, Card} from '../ui/Kit.jsx';
 import {Icon} from '../ui/Icon.jsx';
-import {MiniMap} from '../ui/MiniMap.jsx';
+import {ParkMap} from '../ui/ParkMap.jsx';
 import {FootageFrame, footageSrc, CREDITS} from '../ui/Footage.jsx';
 
 const PINS = [
@@ -79,18 +79,21 @@ export const Site = ({scene, footage}) => {
       </div>
 
       <Card pad={0} style={{position: 'absolute', right: 110, top: 148, width: 860, height: 736, overflow: 'hidden', opacity: mapIn, transform: `translateY(${(1 - mapIn) * 20}px)`}}>
-        <div style={{position: 'absolute', inset: 0, overflow: 'hidden', opacity: clip ? 0 : 1}}>
-          <MiniMap width={860} pins={PINS} selected={null} showLabels={pinsOn > 0.5} style={{position: 'absolute', top: 74, left: 0, opacity: 0.5 + pinsOn * 0.5}} />
+        <div style={{position: 'absolute', inset: 0, overflow: 'hidden'}}>
+          <ParkMap width={860} pins={[
+            {id: 'A', x: 392, y: 430, fill: 85},
+            {id: 'B', x: 556, y: 470, fill: 62},
+            {id: 'C', x: 470, y: 596, fill: 24},
+          ]} selected={null} />
         </div>
-        {clip ? <FootageFrame src={clip} startFrom={110} style={{left: 0, top: 0, width: 860, height: 736}} radius={0} label="Rencana penempatan simulasi" sub="Danau Infinits ITS · titik A, B, C" credit={CREDITS.site} captionBottom={96} /> : null}
-        <div style={{position: 'absolute', left: 16, top: 16, display: 'flex', alignItems: 'center', gap: 9, padding: '8px 14px', borderRadius: 999, background: 'rgba(15,23,42,0.88)', color: C.white, fontSize: 16, fontWeight: 700}}>
+        <div style={{position: 'absolute', left: 16, top: 16, display: 'flex', alignItems: 'center', gap: 9, padding: '8px 14px', borderRadius: 999, background: 'rgba(15,23,42,0.9)', border: '1px solid rgba(255,255,255,0.18)', color: C.white, fontSize: 16, fontWeight: 700}}>
           <span style={{width: 7, height: 7, borderRadius: 999, background: '#4ADE80'}} />
-          Peta kawasan Infinits Park
+          Denah kawasan InfinITS Tekno Sains Park
         </div>
         <div style={{position: 'absolute', left: 16, right: 16, bottom: 16, display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', borderRadius: 16, background: 'rgba(255,255,255,0.96)', border: `1px solid ${C.line}`}}>
           <Icon name="Info" size={18} color={C.amberInk} />
           <div style={{fontSize: 16, fontWeight: 700, color: C.muted, lineHeight: 1.4}}>
-            Koordinat ketiga titik dimasukkan ke sistem untuk keperluan pemetaan.
+            Titik A, B, dan C adalah rencana penempatan simulasi di tepi danau.
           </div>
         </div>
       </Card>

@@ -256,6 +256,14 @@ export const Flow = ({scene}) => {
               </div>
             </div>
           </div>
+          <div style={{display: 'flex', alignItems: 'center', gap: 7, marginTop: 9, fontSize: 11.5, fontWeight: 700, color: C.sub}}>
+            <Icon name="ClipboardList" size={13} color={C.greenDark} />
+            Laporan: sampah menumpuk
+            <div style={{flex: 1}} />
+            <span style={{fontSize: 11, fontWeight: 800, color: pickedUp ? C.greenDeep : alerted ? C.amberInk : C.faint}}>
+              {pickedUp ? 'selesai' : alerted ? 'dikirim' : 'menunggu'}
+            </span>
+          </div>
         </div>
 
         <div style={{marginTop: 12, display: 'flex', flexDirection: 'column', gap: 7}}>
