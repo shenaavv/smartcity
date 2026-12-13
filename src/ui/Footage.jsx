@@ -25,7 +25,7 @@ export const CREDITS = {
   opening: 'Cuplikan: Pexels · Codebase.Media',
   problem: 'Cuplikan: Pexels · Oleh Sokolovsky',
   site: 'Cuplikan: Pexels · Codebase.Media',
-  device: 'Cuplikan: Pexels · Mikhail Nilov',
+  litter: 'Cuplikan: Pexels · L. A. Burgos',
 };
 
 export const FootageFrame = ({src, style, label, sub, credit, startFrom = 0, radius = 34, captionBottom = 16}) => (

@@ -4,7 +4,6 @@ import {C, FONT} from '../theme.js';
 import {prog, pulse, lerp} from '../anim.js';
 import {PartChip, Headline, Body, Card} from '../ui/Kit.jsx';
 import {Icon} from '../ui/Icon.jsx';
-import {FootageFrame, footageSrc, CREDITS} from '../ui/Footage.jsx';
 
 const ROWS = [
   {id: 'esp', no: '01', icon: 'Cpu', name: 'ESP32 DevKit V1', spec: 'Mikrokontroler: membaca sensor dan menghitung isi', cue: 2, tag: 'Otak rangkaian'},
@@ -102,10 +101,9 @@ const LidCutaway = ({f, c, fill, sonar, hi}) => {
   );
 };
 
-export const Device = ({scene, footage}) => {
+export const Device = ({scene}) => {
   const f = useCurrentFrame();
   const c = scene.cues;
-  const clip = footageSrc(footage, 'device');
   const intro = prog(f, 0, 24);
   const sonar = Math.max(prog(f, c[1].from - 6, 24) * (0.55 + 0.45 * pulse(f, c[1].from, 46)), 0.0);
   const fill = lerp(40, 62, prog(f, c[2].from, 120));
@@ -140,14 +138,13 @@ export const Device = ({scene, footage}) => {
             <Icon name="Scissors" size={17} color={C.greenDark} />
           </div>
           <div>
-            <div style={{fontSize: 18, fontWeight: 800, color: C.ink}}>{clip ? 'Rekaman perakitan alat' : 'Potongan tutup tempat sampah'}</div>
-            <div style={{fontSize: 14, color: C.sub, fontWeight: 600}}>{clip ? 'Komponen dirangkai pada PCB' : 'Sensor dipasang menghadap ke bawah'}</div>
+            <div style={{fontSize: 18, fontWeight: 800, color: C.ink}}>Potongan tutup tempat sampah</div>
+            <div style={{fontSize: 14, color: C.sub, fontWeight: 600}}>Sensor dipasang menghadap ke bawah</div>
           </div>
         </div>
-        <div style={{position: 'absolute', left: 20, top: 92, transform: 'scale(0.74)', transformOrigin: 'top left', opacity: clip ? 0 : 1}}>
+        <div style={{position: 'absolute', left: 20, top: 92, transform: 'scale(0.74)', transformOrigin: 'top left'}}>
           <LidCutaway f={f} c={c} fill={fill} sonar={Math.min(1, sonar)} hi={active} />
         </div>
-        {clip ? <FootageFrame src={clip} style={{left: 16, top: 84, width: 748, height: 430}} radius={20} label="Rekaman ilustrasi" sub="Perakitan komponen elektronik · cuplikan stok" credit={CREDITS.device} /> : null}
       </Card>
 
       <div style={{position: 'absolute', left: 930, top: 146, width: 870}}>

@@ -68,9 +68,9 @@ export const Closing = ({scene}) => {
             </div>
             <div style={{display: 'flex', flexDirection: 'column', gap: 9}}>
               {[
-                ['Cuplikan stok', 'Pexels — Stock Videos of Moldova by Codebase.Media (walkway tepi danau)'],
-                ['Cuplikan stok', 'Pexels — Oleh Sokolovsky (membuang sampah ke tempat sampah)'],
-                ['Cuplikan stok', 'Pexels — Mikhail Nilov (perakitan komponen elektronik)'],
+                ['Cuplikan stok', 'Pexels — Codebase.Media (walkway tepi danau)'],
+                ['Cuplikan stok', 'Pexels — Oleh Sokolovsky (membuang sampah)'],
+                ['Cuplikan stok', 'Pexels — Luis Adolfo Burgos (tumpukan sampah)'],
                 ['Proposal', 'SmartWaste, Kelompok 11, GEMASTIK Smart City'],
                 ['Sensor dan papan', 'DFRobot A02YYUW (SEN0311); ESP32 DevKit V1'],
                 ['Platform dan data', 'ThingsBoard; SIPSN Kementerian Lingkungan Hidup'],
