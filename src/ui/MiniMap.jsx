@@ -1,7 +1,7 @@
 import React from 'react';
 import {C, FONT} from '../theme.js';
 
-// Peta sederhana kawasan Danau Infinits ITS.
+// Peta sederhana kawasan Infinits Park ITS.
 // viewBox 0 0 900 620, dipakai di layar aplikasi maupun di adegan peta penuh.
 export const MiniMap = ({width = 900, pins = [], selected = null, showLabels = true, dim = 0, style}) => {
   const height = (width * 620) / 900;
@@ -40,7 +40,7 @@ export const MiniMap = ({width = 900, pins = [], selected = null, showLabels = t
       />
       <path d="M372 214 Q412 178 470 184" stroke="#FFFFFF" strokeWidth="7" fill="none" opacity="0.5" strokeLinecap="round" />
       <text x={470} y={318} textAnchor="middle" fontSize="21" fontWeight="700" fill={C.lakeInk} fontFamily={FONT}>
-        Danau Infinits
+        Infinits Park
       </text>
       <text x={470} y={346} textAnchor="middle" fontSize="16" fontWeight="600" fill={C.lakeInk} opacity="0.75" fontFamily={FONT}>
         ITS Surabaya

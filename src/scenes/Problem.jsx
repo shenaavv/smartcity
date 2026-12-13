@@ -43,7 +43,7 @@ export const Problem = ({scene, footage}) => {
   const pile = footageSrc(footage, 'litter');
   const bin = footageSrc(footage, 'problem');
   const clip = pile ?? bin;
-  const swap = prog(f, c[2].from, 24);
+  const swap = prog(f, c[4].from, 26);
   const pileIn = prog(f, c[1].from, 30);
   const overflow = lerp(30, 96, prog(f, c[1].from, 90));
   const truckLate = prog(f, c[2].from + 20, 26);
@@ -150,8 +150,8 @@ export const Problem = ({scene, footage}) => {
           </svg>
         </div>
 
-        {pile ? <FootageFrame src={pile} style={{right: 0, top: 0, width: 760, height: 780, opacity: 1 - swap}} radius={28} label="Sampah menumpuk" sub="Tumpukan sampah di tepi jalan" credit={CREDITS.litter} captionBottom={150} /> : null}
-        {bin ? <FootageFrame src={bin} style={{right: 0, top: 0, width: 760, height: 780, opacity: pile ? swap : 1}} radius={28} label="Rekaman ilustrasi" sub="Sampah dibuang ke tempat sampah umum" credit={CREDITS.problem} captionBottom={150} /> : null}
+        {pile ? <FootageFrame src={pile} style={{right: 0, top: 0, width: 760, height: 780, opacity: 1 - swap}} radius={28} label="Sampah menumpuk" sub="Tumpukan sampah di tepi jalan" credit={CREDITS.problem} captionBottom={150} /> : null}
+        {bin ? <FootageFrame src={bin} style={{right: 0, top: 0, width: 760, height: 780, opacity: pile ? swap : 1}} radius={28} label="Sampah dibuang" sub="Warga membuang kantong ke tempat sampah" credit={CREDITS.opening} captionBottom={150} /> : null}
 
         <div
           style={{

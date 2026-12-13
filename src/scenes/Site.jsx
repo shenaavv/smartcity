@@ -16,7 +16,7 @@ const PINS = [
 export const Site = ({scene, footage}) => {
   const f = useCurrentFrame();
   const c = scene.cues;
-  const clip = footageSrc(footage, 'site') ?? footageSrc(footage, 'opening');
+  const clip = null;
   const mapIn = prog(f, 0, 24);
   const pinsOn = prog(f, c[0].from + 16, 20);
   const noteOn = prog(f, c[1].from, 18);
@@ -30,7 +30,7 @@ export const Site = ({scene, footage}) => {
 
       <div style={{position: 'absolute', left: 110, top: 148, width: 780}}>
         <Headline size={58} color={C.ink}>Tiga unit di sekitar</Headline>
-        <Headline size={58} color={C.greenDark}>Danau Infinits ITS.</Headline>
+        <Headline size={58} color={C.greenDark}>Infinits Park ITS.</Headline>
         <Body size={22} style={{marginTop: 18, maxWidth: 700}}>
           Lokasi dipilih karena aktivitas pembuangan berjalan setiap hari, terjangkau petugas, dan mewakili kawasan kampus.
         </Body>
@@ -57,7 +57,7 @@ export const Site = ({scene, footage}) => {
           </div>
           <div style={{flex: 1}}>
             <div style={{fontSize: 14, fontWeight: 800, letterSpacing: '0.1em', color: C.amberInk}}>RENCANA PENEMPATAN SIMULASI</div>
-            <div style={{fontSize: 26, fontWeight: 800, color: C.ink, marginTop: 2}}>Danau Infinits, ITS Surabaya</div>
+            <div style={{fontSize: 26, fontWeight: 800, color: C.ink, marginTop: 2}}>Infinits Park, ITS Surabaya</div>
           </div>
           <div style={{display: 'flex', alignItems: 'center', gap: 7, opacity: 0.55 + halo * 0.45}}>
             <span style={{width: 9, height: 9, borderRadius: 999, background: C.green}} />
@@ -82,9 +82,9 @@ export const Site = ({scene, footage}) => {
           <MiniMap width={860} pins={PINS} selected={null} showLabels={pinsOn > 0.5} style={{position: 'absolute', top: 74, left: 0, opacity: 0.5 + pinsOn * 0.5}} />
         </div>
         {clip ? <FootageFrame src={clip} startFrom={110} style={{left: 0, top: 0, width: 860, height: 736}} radius={0} label="Rencana penempatan simulasi" sub="Danau Infinits ITS · titik A, B, C" credit={CREDITS.site} captionBottom={96} /> : null}
-        <div style={{position: 'absolute', left: 16, top: 16, display: 'flex', alignItems: 'center', gap: 9, padding: '8px 14px', borderRadius: 999, background: 'rgba(15,23,42,0.88)', color: C.white, fontSize: 16, fontWeight: 700, opacity: clip ? 0 : 1}}>
+        <div style={{position: 'absolute', left: 16, top: 16, display: 'flex', alignItems: 'center', gap: 9, padding: '8px 14px', borderRadius: 999, background: 'rgba(15,23,42,0.88)', color: C.white, fontSize: 16, fontWeight: 700}}>
           <span style={{width: 7, height: 7, borderRadius: 999, background: '#4ADE80'}} />
-          {clip ? 'Danau Infinits ITS' : 'Peta kawasan Danau Infinits'}
+          Peta kawasan Infinits Park
         </div>
         <div style={{position: 'absolute', left: 16, right: 16, bottom: 16, display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', borderRadius: 16, background: 'rgba(255,255,255,0.96)', border: `1px solid ${C.line}`}}>
           <Icon name="Info" size={18} color={C.amberInk} />

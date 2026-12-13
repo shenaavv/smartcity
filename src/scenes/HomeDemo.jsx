@@ -34,7 +34,7 @@ export const HomeDemo = ({scene}) => {
         part={4}
         kicker="Bagian 4 · Demonstrasi aplikasi"
         title="Beranda: kondisi sekitar."
-        sub="Ringkasan tempat sampah di sekitar Danau Infinits, langsung saat aplikasi dibuka."
+        sub="Ringkasan tempat sampah di kawasan Infinits Park, langsung saat aplikasi dibuka."
         points={[
           {icon: 'Hand', label: 'Sapaan dan profil warga', note: 'Masuk sebagai warga sekitar kampus.', from: c[0].from, tone: 'green'},
           {icon: 'Gauge', label: 'Ringkasan kondisi', note: '3 terpantau, 1 hampir penuh.', from: c[1].from, tone: 'amber', highlight: true},

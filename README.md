@@ -33,29 +33,28 @@ tanda `Rencana penempatan simulasi: Danau Infinits ITS`.
 
 ## Rekaman nyata
 
-Adegan yang memakai rekaman nyata: pembuka, permasalahan, dan lokasi.
-Alat dan aplikasi tetap animasi, sesuai permintaan.
+Adegan yang memakai rekaman nyata: pembuka dan permasalahan. Alat, aplikasi,
+arsitektur, dan simulasi alur kerja tetap animasi. Lokasi simulasi memakai peta
+ilustrasi Infinits Park ITS, bukan rekaman stok tempat lain.
 
 Klip yang sekarang ada di `public/footage/` adalah cuplikan stok Pexels yang bebas dipakai,
 dengan kredit kecil di sudut kanan bawah dan daftar referensi di akhir video:
 
 | Berkas | Dipakai di | Isi |
 |---|---|---|
-| `public/footage/opening.mp4` | Pembuka | Walkway tepi danau — Pexels, Codebase.Media |
-| `public/footage/litter.mp4` | Permasalahan | Tumpukan sampah di tepi jalan — Pexels, Luis Adolfo Burgos |
-| `public/footage/problem.mp4` | Permasalahan | Orang membuang kantong sampah — Pexels, Oleh Sokolovsky |
-| `public/footage/site.mp4` | Lokasi simulasi | Memakai `opening.mp4` dengan potongan awal berbeda |
+| `public/footage/opening.mp4` | Pembuka | Warga membuang kantong sampah ke tempat sampah — Pexels, Oleh Sokolovsky |
+| `public/footage/problem.mp4` | Permasalahan | Tumpukan sampah di tepi jalan — Pexels, Luis Adolfo Burgos |
 
 **Ganti dengan rekaman tim sendiri:** timpa berkas di atas dengan rekaman lokasi asli
-(Danau Infinits ITS dan tempat sampahnya). Format `.mp4` (H.264) atau foto `.jpg` / `.png`.
+(Infinits Park ITS dan tempat sampahnya). Format `.mp4` (H.264) atau foto `.jpg` / `.png`.
 Kalau berkasnya belum ada, adegan memakai ilustrasi, jadi render tetap berjalan.
 
 Untuk menambahkan atau menimpa berkas, di aplikasi ini buka Files, tekan +, lalu pilih
 berkas dari aplikasi Files. Setelah itu minta render ulang. Kalau memakai rekaman sendiri,
 ubah juga teks kredit di `src/ui/Footage.jsx` dan daftar di `src/scenes/Closing.jsx`.
 
-Alat (ESP32, sensor, perakitan) dan aplikasi tetap animasi, begitu juga arsitektur dan
-simulasi alur kerja.
+Lokasi: **Infinits Park ITS** (sebelumnya tertulis Danau Infinits), ditandai sebagai
+rencana penempatan simulasi.
 
 ## Cara render
 

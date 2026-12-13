@@ -22,9 +22,9 @@ export const footageSrc = (footage, key) => (footage && footage[key] ? footage[k
 
 // Kredit cuplikan stok, diulang di daftar referensi pada akhir video.
 export const CREDITS = {
-  opening: 'Cuplikan: Pexels · Codebase.Media',
-  problem: 'Cuplikan: Pexels · Oleh Sokolovsky',
-  site: 'Cuplikan: Pexels · Codebase.Media',
+  opening: 'Cuplikan: Pexels · Oleh Sokolovsky',
+  problem: 'Cuplikan: Pexels · L. A. Burgos',
+  site: '',
   litter: 'Cuplikan: Pexels · L. A. Burgos',
 };
 

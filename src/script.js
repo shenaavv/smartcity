@@ -41,7 +41,7 @@ export const SCENES = [
     id: 'site',
     part: 3,
     cues: [
-      {id: '03-1', text: 'Untuk prototipe, simulasi kami rencanakan pada tiga tempat sampah di sekitar Danau Infinits ITS.'},
+      {id: '03-1', text: 'Untuk prototipe, simulasi kami rencanakan pada tiga tempat sampah di Infinits Park ITS.'},
       {id: '03-2', text: 'Titik ini adalah rencana penempatan, bukan pemasangan yang sudah berjalan.', pause: 0.4},
     ],
   },
@@ -98,7 +98,7 @@ export const SCENES = [
     joinPrev: true,
     joinNext: true,
     cues: [
-      {id: '08-1', text: 'Peta menampilkan titik tempat sampah di sekitar Danau Infinits, dengan persentase isinya.'},
+      {id: '08-1', text: 'Peta menampilkan titik tempat sampah di kawasan Infinits Park, dengan persentase isinya.'},
       {id: '08-2', text: 'Pengguna memilih tempat sampah B, lalu lembar informasinya naik dari bawah.', pause: 0.3},
       {id: '08-3', text: 'Lembar itu memuat lokasi, persentase isi, waktu pembaruan, status sensor, dan jadwal angkut.'},
       {id: '08-4', text: 'Dari sini pengguna bisa membuka rute atau melaporkan masalah di titik ini.', pause: 0.6},

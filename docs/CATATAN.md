@@ -9,8 +9,8 @@
 
 ## Perubahan konsep dari draf sebelumnya
 
-1. Lokasi uji coba dipindah dari Gedung Tower 2 ITS ke **tempat sampah di sekitar Danau Infinits ITS**,
-   dan ditandai sebagai **rencana penempatan simulasi**.
+1. Lokasi uji coba dipindah dari Gedung Tower 2 ITS ke **Infinits Park ITS**,
+   dan ditandai sebagai **rencana penempatan simulasi** pada peta ilustrasi.
 2. Jaringan pengiriman data memakai **LoRaWAN** melalui modul LoRa, bukan Wi-Fi, agar jangkauan
    lebih jauh dan konsumsi daya lebih hemat.
 3. Objek yang dipantau adalah **tempat sampah**, bukan TPS atau TPA.
