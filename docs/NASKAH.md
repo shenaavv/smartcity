@@ -22,7 +22,7 @@ Kalimat di bawah ini dibacakan berurutan. Animasi dan subtitle mengikuti awal ti
 
 ## site (63.2s – 76.9s)
 
-- `03-1` · `0.7s` (6.5s) Untuk prototipe, simulasi kami rencanakan pada tiga tempat sampah di Infinits Park ITS.
+- `03-1` · `0.7s` (6.5s) Untuk prototipe, simulasi kami rencanakan pada tiga tempat sampah di InfinITS Tekno Sains Park ITS.
 - `03-2` · `7.7s` (4.7s) Titik ini adalah rencana penempatan, bukan pemasangan yang sudah berjalan.
 
 ## device (76.9s – 121.4s)
@@ -61,7 +61,7 @@ Kalimat di bawah ini dibacakan berurutan. Animasi dan subtitle mengikuti awal ti
 
 ## map (223.5s – 250.5s)
 
-- `08-1` · `0.7s` (5.8s) Peta menampilkan titik tempat sampah di kawasan Infinits Park, dengan persentase isinya.
+- `08-1` · `0.7s` (5.8s) Peta menampilkan titik tempat sampah di kawasan InfinITS Tekno Sains Park, dengan persentase isinya.
 - `08-2` · `6.9s` (5.3s) Pengguna memilih tempat sampah B, lalu lembar informasinya naik dari bawah.
 - `08-3` · `13.0s` (7.1s) Lembar itu memuat lokasi, persentase isi, waktu pembaruan, status sensor, dan jadwal angkut.
 - `08-4` · `20.5s` (5.0s) Dari sini pengguna bisa membuka rute atau melaporkan masalah di titik ini.
