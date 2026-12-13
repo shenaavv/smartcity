@@ -1,18 +1,18 @@
 # Naskah narasi SmartWaste
 
-Durasi total: 7.71 menit (13881 frame @ 30 fps).
+Durasi total: 7.70 menit (13862 frame @ 30 fps).
 
 Kalimat di bawah ini dibacakan berurutan. Animasi dan subtitle mengikuti awal tiap kalimat, jadi rekaman tim cukup menggantikan berkas audio per kalimat.
 
-## opening (0.0s – 34.7s)
+## opening (0.0s – 34.4s)
 
 - `01-1` · `0.7s` (6.2s) Setiap hari tempat sampah terus terisi, dan petugas perlu tahu mana yang harus diangkut lebih dulu.
-- `01-2` · `7.3s` (4.0s) Kami dari Kelompok 34 memperkenalkan SmartWaste.
-- `01-3` · `11.8s` (7.6s) Sistem pemantauan kepenuhan tempat sampah dan pelaporan masyarakat berbasis Internet of Things untuk pengelolaan sampah perkotaan.
-- `01-4` · `19.9s` (6.4s) Alat sensor pada tempat sampah terhubung ke aplikasi yang dipakai warga, petugas, dan pengelola.
-- `01-5` · `26.7s` (6.5s) Proyek ini disusun oleh Danuja Prasasta Bastu, Raya Ahmad Syarif, dan S. Farhan Baig.
+- `01-2` · `7.3s` (3.6s) Kami dari Kelompok 11 memperkenalkan SmartWaste.
+- `01-3` · `11.4s` (7.6s) Sistem pemantauan kepenuhan tempat sampah dan pelaporan masyarakat berbasis Internet of Things untuk pengelolaan sampah perkotaan.
+- `01-4` · `19.5s` (6.4s) Alat sensor pada tempat sampah terhubung ke aplikasi yang dipakai warga, petugas, dan pengelola.
+- `01-5` · `26.3s` (6.6s) Proyek ini disusun oleh Kanafira Vanesha Putri, S. Farhan Baig, dan Adiwidya Budi Pratama.
 
-## problem (34.7s – 63.5s)
+## problem (34.4s – 63.2s)
 
 - `02-1` · `0.7s` (4.4s) Di banyak kota, kondisi tempat sampah masih dipantau secara manual.
 - `02-2` · `5.6s` (4.6s) Akibatnya sampah bisa menumpuk dan meluap sebelum petugas datang mengangkut.
@@ -20,12 +20,12 @@ Kalimat di bawah ini dibacakan berurutan. Animasi dan subtitle mengikuti awal ti
 - `02-4` · `16.7s` (6.5s) Petugas tidak tahu kondisi terkini, dan warga belum punya saluran untuk melapor atau belajar memilah.
 - `02-5` · `23.6s` (4.3s) SmartWaste menghubungkan data tempat sampah dengan orang yang menanganinya.
 
-## site (63.5s – 77.3s)
+## site (63.2s – 77.1s)
 
 - `03-1` · `0.7s` (6.7s) Untuk prototipe, simulasi kami rencanakan pada tiga tempat sampah di sekitar Danau Infinits ITS.
 - `03-2` · `7.8s` (4.7s) Titik ini adalah rencana penempatan, bukan pemasangan yang sudah berjalan.
 
-## device (77.3s – 121.8s)
+## device (77.1s – 121.5s)
 
 - `04-1` · `0.7s` (4.8s) Setiap tempat sampah dipasangi satu unit alat SmartWaste di bagian tutupnya.
 - `04-2` · `5.9s` (7.8s) Sensor ultrasonik A02YYUW yang tahan air dipasang menghadap ke bawah, mengukur jarak ke permukaan sampah.
@@ -34,7 +34,7 @@ Kalimat di bawah ini dibacakan berurutan. Animasi dan subtitle mengikuti awal ti
 - `04-5` · `30.3s` (8.0s) Untuk pengiriman data, Wi-Fi kami ganti dengan LoRaWAN melalui modul LoRa: jangkauannya lebih jauh dan dayanya lebih hemat.
 - `04-6` · `38.7s` (4.8s) Semua komponen dirangkai pada PCB dan dilindungi casing tahan air.
 
-## sensing (121.8s – 151.6s)
+## sensing (121.5s – 151.4s)
 
 - `05-1` · `0.7s` (3.2s) Begini cara alat membaca isi tempat sampah.
 - `05-2` · `4.3s` (6.7s) Sensor memancarkan gelombang ultrasonik ke bawah, lalu menghitung waktu pantulnya dari permukaan sampah.
@@ -42,7 +42,7 @@ Kalimat di bawah ini dibacakan berurutan. Animasi dan subtitle mengikuti awal ti
 - `05-4` · `16.3s` (8.0s) ESP32 membandingkan jarak itu dengan kalibrasi saat kosong dan saat penuh, lalu mengubahnya menjadi persentase isi.
 - `05-5` · `24.8s` (4.1s) Pengukuran diulang secara berkala, misalnya setiap lima menit.
 
-## arch (151.6s – 197.2s)
+## arch (151.4s – 196.9s)
 
 - `06-1` · `0.7s` (4.5s) Secara keseluruhan, SmartWaste memakai arsitektur empat lapis.
 - `06-2` · `5.7s` (7.5s) Lapisan perangkat terdiri dari ESP32 dan sensor A02YYUW yang terpasang di tempat sampah.
@@ -51,7 +51,7 @@ Kalimat di bawah ini dibacakan berurutan. Animasi dan subtitle mengikuti awal ti
 - `06-5` · `30.2s` (6.7s) Lapisan aplikasi berupa Progressive Web Application untuk warga, petugas kebersihan, dan pengelola.
 - `06-6` · `37.4s` (7.3s) Aplikasi mengambil data dari ThingsBoard melalui REST API, jadi kondisi tempat sampah bisa dilihat dari ponsel.
 
-## home (197.2s – 223.9s)
+## home (196.9s – 223.7s)
 
 - `07-1` · `0.7s` (4.5s) Sekarang kita lihat aplikasinya dari sisi warga, mulai dari beranda.
 - `07-2` · `5.6s` (3.7s) Kartu hijau merangkum kondisi tempat sampah di sekitarnya.
@@ -59,14 +59,14 @@ Kalimat di bawah ini dibacakan berurutan. Animasi dan subtitle mengikuti awal ti
 - `07-4` · `16.2s` (6.5s) Daftar di bawahnya memakai warna: merah hampir penuh, kuning setengah, hijau masih lega.
 - `07-5` · `23.1s` (2.1s) Pengguna mengetuk Lihat peta.
 
-## map (223.9s – 250.9s)
+## map (223.7s – 250.7s)
 
 - `08-1` · `0.7s` (5.8s) Peta menampilkan titik tempat sampah di sekitar Danau Infinits, dengan persentase isinya.
 - `08-2` · `7.0s` (5.3s) Pengguna memilih tempat sampah B, lalu lembar informasinya naik dari bawah.
 - `08-3` · `13.0s` (7.1s) Lembar itu memuat lokasi, persentase isi, waktu pembaruan, status sensor, dan jadwal angkut.
 - `08-4` · `20.5s` (5.0s) Dari sini pengguna bisa membuka rute atau melaporkan masalah di titik ini.
 
-## report (250.9s – 283.5s)
+## report (250.7s – 283.3s)
 
 - `09-1` · `0.7s` (4.9s) Misalnya sampah di titik B meluap, pengguna menekan Lapor titik ini.
 - `09-2` · `6.0s` (3.3s) Pertama, ia memotret kondisi tempat sampah.
@@ -75,14 +75,14 @@ Kalimat di bawah ini dibacakan berurutan. Animasi dan subtitle mengikuti awal ti
 - `09-5` · `20.3s` (5.5s) Setelah Kirim laporan ditekan, laporan mendapat nomor dan diteruskan ke petugas.
 - `09-6` · `26.7s` (5.0s) Petugas memeriksa laporan, dan pengguna mendapat kabar saat masalahnya selesai.
 
-## notif (283.5s – 304.4s)
+## notif (283.3s – 304.2s)
 
 - `10-1` · `1.2s` (3.0s) Kabar penting dikirim ke halaman notifikasi.
 - `10-2` · `4.7s` (6.3s) Ketika tempat sampah A mencapai delapan puluh lima persen, warga mendapat peringatan dan jadwal angkut.
 - `10-3` · `11.4s` (4.1s) Laporan tadi juga diberi kabar ketika sudah ditangani petugas.
 - `10-4` · `16.0s` (4.0s) Ada juga jadwal pengangkutan dan pengingat untuk memilah sampah.
 
-## edu (304.4s – 341.8s)
+## edu (304.2s – 341.6s)
 
 - `11-1` · `1.2s` (4.0s) Menu Edukasi berisi panduan pemilahan dalam tiga kategori.
 - `11-2` · `5.7s` (6.7s) Organik, seperti sisa makanan, daun kering, dan kulit buah, bisa diolah menjadi kompos.
@@ -90,7 +90,7 @@ Kalimat di bawah ini dibacakan berurutan. Animasi dan subtitle mengikuti awal ti
 - `11-4` · `22.3s` (7.8s) B3, seperti baterai, lampu, dan obat kedaluwarsa, jangan dicampur dan serahkan ke titik khusus.
 - `11-5` · `31.1s` (5.4s) Memilah dari rumah mempercepat daur ulang dan mengurangi sampah yang berakhir di TPA.
 
-## flow (341.8s – 387.5s)
+## flow (341.6s – 387.2s)
 
 - `12-1` · `0.7s` (3.9s) Sekarang kita rangkai semuanya dalam satu skenario simulasi.
 - `12-2` · `5.1s` (3.9s) Pagi hari, tempat sampah A terisi enam puluh dua persen.
@@ -100,21 +100,21 @@ Kalimat di bawah ini dibacakan berurutan. Animasi dan subtitle mengikuti awal ti
 - `12-6` · `30.1s` (5.8s) Tempat sampah A masuk daftar prioritas angkut, dan warga melihat statusnya hampir penuh.
 - `12-7` · `36.4s` (7.4s) Setelah sampah diangkut, jarak sensor kembali panjang, persentase turun, dan status diperbarui otomatis.
 
-## benefit (387.5s – 423.3s)
+## benefit (387.2s – 423.1s)
 
 - `13-1` · `0.7s` (8.9s) Bagi warga, SmartWaste memberi informasi kondisi tempat sampah, saluran pelaporan, panduan pemilahan, serta setoran dan poin.
 - `13-2` · `10.1s` (7.6s) Bagi petugas kebersihan, peringatan dan daftar prioritas membantu menentukan urutan angkut dan menindaklanjuti laporan.
 - `13-3` · `18.2s` (7.3s) Bagi pengelola dan Dinas Lingkungan Hidup, dasbor dan rekap data membantu memantau kondisi dan menyusun kebijakan.
 - `13-4` · `25.9s` (9.0s) Sebagai catatan, setoran dan poin, daftar prioritas, dan dasbor pengelola ada di proposal, tetapi belum ditampilkan pada mockup ini.
 
-## roadmap (423.3s – 442.2s)
+## roadmap (423.1s – 442.0s)
 
 - `14-1` · `0.7s` (9.2s) Ke depan, kami berencana menambah jumlah tempat sampah yang dipantau, menambahkan notifikasi push, dan mengembangkan rekomendasi rute pengangkutan.
 - `14-2` · `10.3s` (7.7s) Kami juga ingin menambahkan sensor lain seperti sensor berat atau gas, serta memperkirakan waktu penuh dari data historis.
 
-## closing (442.2s – 462.7s)
+## closing (442.0s – 462.1s)
 
 - `15-1` · `0.7s` (7.1s) SmartWaste menggabungkan pemantauan otomatis berbasis IoT dengan partisipasi warga melalui aplikasi digital.
 - `15-2` · `8.3s` (5.9s) Harapannya, pengangkutan sampah menjadi lebih tepat waktu dan lingkungan menjadi lebih bersih.
-- `15-3` · `14.6s` (3.3s) Kami Kelompok 34. Terima kasih.
+- `15-3` · `14.6s` (3.0s) Kami Kelompok 11. Terima kasih.
 
