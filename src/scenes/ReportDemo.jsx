@@ -4,6 +4,7 @@ import {C} from '../theme.js';
 import {prog, clamp01} from '../anim.js';
 import {ReportScreen} from '../ui/AppScreens.jsx';
 import {DemoScene} from '../ui/DemoLayout.jsx';
+import {Icon} from '../ui/Icon.jsx';
 
 const TEXT = 'Sampah meluap sampai ke trotoar sejak pagi.';
 

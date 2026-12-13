@@ -56,7 +56,7 @@ export const Problem = ({scene}) => {
       </div>
 
       <div style={{position: 'absolute', left: 110, top: 292, display: 'flex', flexDirection: 'column', gap: 12}}>
-        <ProblemCard frame={f} t={c[0].from} order="01" icon="ClipboardList" kicker="PEMANTAUAN" title="Dicek dengan mata" note="Kondisi tempat penampungan dicatat manual, sehingga datanya datang terlambat." />
+        <ProblemCard frame={f} t={c[0].from} order="01" icon="ClipboardList" kicker="PEMANTAUAN" title="Dicek dengan mata" note="Kondisi tempat sampah dicatat manual, sehingga datanya datang terlambat." />
         <ProblemCard frame={f} t={c[1].from} order="02" icon="Trash2" kicker="PENUMPUKAN" title="Meluap sebelum diangkut" note="Warga membuang sampah di luar wadah, dan tumpukan menyebar ke trotoar." />
         <ProblemCard frame={f} t={c[2].from} order="03" icon="Truck" kicker="RUTE" title="Jadwal tetap, bukan prioritas" note="Tempat yang penuh belum tentu didahulukan, tempat yang kosong tetap didatangi." />
         <ProblemCard frame={f} t={c[3].from} order="04" icon="Users" kicker="PARTISIPASI" title="Belum ada saluran warga" note="Laporan dan edukasi pemilahan belum terhubung ke petugas." />

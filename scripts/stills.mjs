@@ -32,6 +32,7 @@ const main = async () => {
   await fsp.mkdir(dir, {recursive: true});
   const fps = props.timeline.fps;
   let i = 0;
+  const failed = [];
   for (const scene of props.timeline.scenes) {
     const want = WANT.find((w) => w[0] === scene.id);
     if (!want) continue;
@@ -39,14 +40,24 @@ const main = async () => {
     i += 1;
     const name = `${String(i).padStart(2, '0')}-${scene.id}.png`;
     console.log(`[still] ${name} frame ${frame}`);
-    execFileSync(
-      'npx',
-      ['remotion', 'still', 'src/index.jsx', 'SmartWaste', path.join('stills', name), `--frame=${frame}`, '--props=out/timeline.json', '--overwrite'],
-      {cwd: root, stdio: 'inherit'},
-    );
+    try {
+      execFileSync(
+        'npx',
+        ['remotion', 'still', 'src/index.jsx', 'SmartWaste', path.join('stills', name), `--frame=${frame}`, '--props=out/timeline.json', '--overwrite'],
+        {cwd: root, stdio: 'inherit'},
+      );
+    } catch (err) {
+      console.log(`[still] gagal ${name}`);
+      failed.push(name);
+    }
   }
   const total = props.timeline.durationInFrames / fps;
-  fs.writeFileSync(p('stills', 'INFO.txt'), `Durasi ${total.toFixed(1)} detik (${props.timeline.durationInFrames} frame @ ${fps} fps)\n`);
+  const info = `Durasi ${total.toFixed(1)} detik (${props.timeline.durationInFrames} frame @ ${fps} fps)\n`;
+  fs.writeFileSync(p('stills', 'INFO.txt'), failed.length ? `${info}Gagal: ${failed.join(', ')}\n` : info);
+  if (failed.length) {
+    console.log(`[still] ${failed.length} adegan gagal dirender`);
+    process.exit(1);
+  }
 };
 
 main().catch((err) => {

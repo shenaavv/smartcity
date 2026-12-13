@@ -294,7 +294,7 @@ async function main() {
     const meta = SCENES.find((s) => s.id === scene.id);
     md += `## ${scene.id} (${(scene.from / FPS).toFixed(1)}s – ${((scene.from + scene.duration) / FPS).toFixed(1)}s)\n\n`;
     for (const cue of scene.cues) {
-      md += `- \`${(cue.from / FPS).toFixed(1)}s\` (${(cue.duration / FPS).toFixed(1)}s) ${cue.text}\n`;
+      md += `- \`${cue.id}\` · \`${(cue.from / FPS).toFixed(1)}s\` (${(cue.duration / FPS).toFixed(1)}s) ${cue.text}\n`;
     }
     md += `\n`;
   }

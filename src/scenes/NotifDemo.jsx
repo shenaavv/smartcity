@@ -4,6 +4,7 @@ import {C} from '../theme.js';
 import {prog, clamp01} from '../anim.js';
 import {NotifScreen} from '../ui/AppScreens.jsx';
 import {DemoScene} from '../ui/DemoLayout.jsx';
+import {Icon} from '../ui/Icon.jsx';
 
 export const NotifDemo = ({scene}) => {
   const f = useCurrentFrame();
