@@ -1,6 +1,6 @@
 # Naskah narasi SmartWaste
 
-Durasi total: 7.70 menit (13862 frame @ 30 fps).
+Durasi total: 7.83 menit (14097 frame @ 30 fps).
 
 Kalimat di bawah ini dibacakan berurutan. Animasi dan subtitle mengikuti awal tiap kalimat, jadi rekaman tim cukup menggantikan berkas audio per kalimat.
 
@@ -112,9 +112,10 @@ Kalimat di bawah ini dibacakan berurutan. Animasi dan subtitle mengikuti awal ti
 - `14-1` · `0.7s` (9.2s) Ke depan, kami berencana menambah jumlah tempat sampah yang dipantau, menambahkan notifikasi push, dan mengembangkan rekomendasi rute pengangkutan.
 - `14-2` · `10.3s` (7.7s) Kami juga ingin menambahkan sensor lain seperti sensor berat atau gas, serta memperkirakan waktu penuh dari data historis.
 
-## closing (442.0s – 462.1s)
+## closing (442.0s – 469.9s)
 
 - `15-1` · `0.7s` (7.1s) SmartWaste menggabungkan pemantauan otomatis berbasis IoT dengan partisipasi warga melalui aplikasi digital.
 - `15-2` · `8.3s` (5.9s) Harapannya, pengangkutan sampah menjadi lebih tepat waktu dan lingkungan menjadi lebih bersih.
 - `15-3` · `14.6s` (3.0s) Kami Kelompok 11. Terima kasih.
+- `15-4` · `19.2s` (6.2s) Cuplikan suasana memakai rekaman stok dari Pexels, dengan kredit pada daftar referensi di layar.
 
