@@ -19,6 +19,13 @@ jobs:
           node-version: 20
       - run: npm install --no-audit --no-fund
       - run: node scripts/prepare.mjs
+      - name: Simpan narasi dan naskah
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/voice/tts subtitles docs
+          git commit -m "[skip ci] narasi dan naskah" || echo "tidak ada perubahan"
+          git push || echo "tidak bisa push"
       - run: node scripts/stills.mjs
       - uses: actions/upload-artifact@v4
         with:
@@ -26,10 +33,8 @@ jobs:
           path: stills
       - name: Simpan still ke repositori
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add stills public/voice/tts subtitles docs out/naskah.md
-          git commit -m "[skip ci] still dan naskah" || echo "tidak ada perubahan"
+          git add stills
+          git commit -m "[skip ci] still pratinjau" || echo "tidak ada perubahan"
           git push || echo "tidak bisa push"
 
   video:

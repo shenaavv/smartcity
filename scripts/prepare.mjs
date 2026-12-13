@@ -14,7 +14,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {SCENES, PRONOUNCE} from '../src/script.js';
 import {buildTimeline, FPS} from '../src/timeline.js';
-import {getAudioDurationInSeconds} from '@remotion/media-utils';
+import {soundDuration} from './sound.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const p = (...s) => path.join(root, ...s);
@@ -209,7 +209,7 @@ async function main() {
       if (rec) {
         let sec = 0;
         try {
-          sec = await getAudioDurationInSeconds(p('public', rec));
+          sec = soundDuration(p('public', rec));
         } catch (err) {
           log(`durasi rekaman gagal dibaca: ${rec}`);
         }
@@ -235,7 +235,7 @@ async function main() {
         }
         let sec = 0;
         try {
-          sec = await getAudioDurationInSeconds(file);
+          sec = soundDuration(file);
         } catch (err) {
           log(`durasi gagal dibaca ${path.basename(file)}, dilewati`);
           continue;

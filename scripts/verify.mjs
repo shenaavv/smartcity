@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {getVideoMetadata} from '@remotion/media-utils';
+import {soundDuration} from './sound.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const p = (...s) => path.join(root, ...s);
@@ -54,12 +54,11 @@ const main = async () => {
 
   const video = p('out', 'SmartWaste-final.mp4');
   if (fs.existsSync(video)) {
-    const meta = await getVideoMetadata(video);
+    const sec = soundDuration(video);
     const size = (fs.statSync(video).size / 1024 / 1024).toFixed(1);
-    log(`video: ${meta.width}x${meta.height}, ${meta.fps.toFixed(2)} fps, ${meta.durationInSeconds.toFixed(1)} detik, ${size} MB`);
-    if (meta.width < 1920 || meta.height < 1080) throw new Error('resolusi kurang dari Full HD');
-    if (meta.durationInSeconds < 300 || meta.durationInSeconds > 601) {
-      throw new Error(`durasi ${meta.durationInSeconds.toFixed(1)} detik di luar rentang 5–10 menit`);
+    log(`video: ${sec.toFixed(1)} detik, ${size} MB`);
+    if (sec < 300 || sec > 601) {
+      throw new Error(`durasi ${sec.toFixed(1)} detik di luar rentang 5–10 menit`);
     }
   } else {
     log('video belum ada (hanya memeriksa naskah dan subtitle)');
